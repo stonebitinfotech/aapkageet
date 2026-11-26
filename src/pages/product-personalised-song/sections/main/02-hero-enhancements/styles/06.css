@@ -1,0 +1,3 @@
+.sg-paym{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.sg-paym{flex-wrap:nowrap;gap:4px;}
+.sg-paym span{padding:4px 7px;border-radius:7px;background:#f6eef1;color:#4a3a41;font:800 10.5px/1.2 'Poppins',sans-serif;white-space:nowrap;}

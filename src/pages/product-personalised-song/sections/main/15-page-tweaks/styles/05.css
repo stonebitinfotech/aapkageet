@@ -1,0 +1,7 @@
+/* Page trim 10 Nov (user approved): long copy block, duplicate timeline, filler marquees, low-order occasion cards, duplicate 45k chip */
+html.sg-light #sgt{display:none !important}
+html.sg-light #sar .sar-steps{display:none !important}
+html.sg-light #sar .sar-grid{grid-template-columns:1fr !important}
+html.sg-light .mq2-bar{display:none !important}
+html.sg-light #sgpGrid .sgp-card[data-fill="Parents"],html.sg-light #sgpGrid .sgp-card[data-fill="Long Distance"],html.sg-light #sgpGrid .sgp-card.sg-off{display:none !important}
+html.sg-light .sgh-trust .sg-dup45{display:none !important}

@@ -1,0 +1,11 @@
+/* order form: no coupon box; relationship & occasion as one-tap chips */
+.es-modal .es-discount-group{display:none !important;}
+.es-modal .sg-hidesel{position:absolute !important;left:0 !important;top:0 !important;overflow:hidden !important;width:1px !important;height:1px !important;opacity:0 !important;pointer-events:none !important;}
+.es-modal .es-group{position:relative;}
+.sg-chips button.more{border-style:dashed;color:#6B2438;}
+.sg-chips:not(.all) button.x{display:none;}
+.sg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;}
+.sg-chips button{appearance:none;display:inline-flex;align-items:center;gap:4px;padding:9px 12px;border-radius:999px;border:1.5px solid #ead0da;background:#fff;color:#1c1218;font:700 13.5px/1.1 'Poppins',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.sg-chips.err button{border-color:#d93a3a;}
+.sg-chips.err::after{content:'\1F446  Ek option chuno';width:100%;font:700 12.5px 'Poppins',sans-serif;color:#d93a3a;}
+.sg-chips button.on{border-color:#6B2438;background:#fdeef3;color:#6B2438;box-shadow:0 0 0 3px rgba(176,52,95,.12);}

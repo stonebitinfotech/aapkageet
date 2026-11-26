@@ -1,0 +1,26 @@
+.mq2-bar{
+  width:100%;overflow:hidden;box-sizing:border-box;
+  background:#fff5f9;
+  border-top:1px solid #f2c4d8;
+  border-bottom:1px solid #f2c4d8;
+  padding:12px 0;
+  position:relative;
+}
+.mq2-bar::before,.mq2-bar::after{
+  content:"";position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none;
+}
+.mq2-bar::before{left:0;background:linear-gradient(90deg,#fff5f9,transparent);}
+.mq2-bar::after{right:0;background:linear-gradient(270deg,#fff5f9,transparent);}
+.mq2-track{
+  display:flex;width:max-content;
+  animation:mq2-scroll 22s linear infinite;
+}
+@keyframes mq2-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq2-item{
+  display:inline-flex;align-items:center;gap:10px;
+  white-space:nowrap;padding:0 28px;
+  font-size:13px;font-weight:700;letter-spacing:.05em;
+  color:#7d2d4d;text-transform:uppercase;
+}
+.mq2-dot{width:5px;height:5px;border-radius:50%;background:#c2185b;flex-shrink:0;}
+.mq2-item em{font-style:normal;color:#c2185b;font-weight:900;}

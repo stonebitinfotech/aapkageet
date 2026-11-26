@@ -1,0 +1,7 @@
+/* lock sideways panning on phones: wide marquees/carousels must never move the page */
+html,body{overflow-x:hidden;}
+@supports (overflow:clip){html,body{overflow-x:clip;}}
+body{position:relative;}
+#MainContent{overflow-x:clip;}
+.sgd-track,.mq2-bar,.sgv-mask{touch-action:pan-y;}
+.sgx-reel{overscroll-behavior-x:contain;touch-action:pan-x pan-y;}

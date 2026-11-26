@@ -1,0 +1,51 @@
+[id^="sg"]{overflow-anchor:none;}
+.sgf{--wine:#6B2438;--ink:#1c1218;--mute:#6b5a62;--line:#f1d3dd;
+  position:relative;left:50%;margin-left:-50vw;width:100vw;flex:0 0 auto;max-width:none;min-width:0;background:#fff;padding:40px 14px 44px;box-sizing:border-box;font-family:'Poppins',sans-serif;color:var(--ink);}
+.sgf *{box-sizing:border-box;font-family:'Poppins',sans-serif;}
+.sgf-in{max-width:1080px;margin:0 auto;}
+.sgf-top{text-align:center;}
+.sgf-tag{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:8px 20px;background:#fff;color:var(--wine);font-weight:800;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;}
+.sgf-h{margin:20px auto 0;font-weight:800;font-size:26px;line-height:1.16;letter-spacing:-.6px;color:var(--ink);text-wrap:balance;}
+.sgf-h span{background:linear-gradient(90deg,#7a2f52 0%,#a8433f 55%,#d98a4a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+.sgf-p{margin:10px auto 0;max-width:520px;font-size:12.5px;line-height:1.6;color:var(--mute);}
+.sgf-p a{color:var(--wine);font-weight:700;text-decoration:none;white-space:nowrap;}
+.sgf-list{margin:22px auto 0;max-width:760px;display:flex;flex-direction:column;gap:9px;}
+.sgf-i{border:2px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;transition:box-shadow .25s ease,border-color .25s ease,background .25s ease;}
+.sgf-i.in{opacity:1;transform:none;}
+.sgf-i.open{border-color:#e2a9bd;background:#fff8fa;box-shadow:0 14px 26px -20px rgba(151,64,95,.5);}
+.sgf-q{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:13px 14px;font-family:'Poppins',sans-serif;font-weight:700;font-size:13.5px;line-height:1.35;color:var(--ink);-webkit-tap-highlight-color:transparent;}
+.sgf-q:focus-visible{outline:2px solid #97405f;outline-offset:-2px;border-radius:16px;}
+.sgf-pl{flex:none;position:relative;width:24px;height:24px;border-radius:50%;background:#fdeef3;transition:background .25s ease,transform .3s ease;}
+.sgf-pl::before,.sgf-pl::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;margin:-1px 0 0 -5px;border-radius:2px;background:var(--wine);transition:transform .3s ease,background .25s ease;}
+.sgf-pl::after{transform:rotate(90deg);}
+.sgf-i.open .sgf-pl{background:linear-gradient(145deg,#a04066,#6e2c4a);}
+.sgf-i.open .sgf-pl::before,.sgf-i.open .sgf-pl::after{background:#fff;}
+.sgf-i.open .sgf-pl::after{transform:rotate(0);}
+.sgf-a{height:0;overflow:hidden;transition:height .32s ease;}
+.sgf-ai{padding:0 14px 14px;font-size:12px;line-height:1.6;color:var(--mute);white-space:pre-line;}
+@media(min-width:760px){
+  .sgf{padding:64px 24px 70px;}
+  .sgf-tag{font-size:13px;padding:9px 22px;}
+  .sgf-h{font-size:44px;margin-top:24px;}
+  .sgf-p{font-size:17px;margin-top:12px;max-width:640px;}
+  .sgf-list{margin-top:38px;gap:12px;}
+  .sgf-i{border-radius:22px;}
+  .sgf-q{padding:18px 22px;font-size:17px;gap:16px;}
+  .sgf-pl{width:30px;height:30px;}
+  .sgf-pl::before,.sgf-pl::after{width:12px;margin:-1px 0 0 -6px;}
+  .sgf-ai{padding:0 22px 20px;font-size:15.5px;}
+}
+@media(max-width:759px){
+  #sgf.sgf{padding:28px 12px 32px !important;}
+  #sgf.sgf .sgf-tag{font-size:10.5px !important;padding:6px 14px !important;letter-spacing:2.4px !important;border-width:1.5px !important;}
+  #sgf.sgf .sgf-h{font-size:22px !important;margin-top:14px !important;line-height:1.17 !important;}
+  #sgf.sgf .sgf-p{font-size:11px !important;line-height:1.55 !important;margin-top:8px !important;}
+  #sgf.sgf .sgf-list{margin-top:16px !important;gap:7px !important;}
+  #sgf.sgf .sgf-i{border-radius:14px !important;border-width:1.5px !important;}
+  #sgf.sgf .sgf-q{padding:10px 12px !important;font-size:12px !important;gap:10px !important;}
+  #sgf.sgf .sgf-pl{width:20px !important;height:20px !important;}
+  #sgf.sgf .sgf-pl::before,#sgf.sgf .sgf-pl::after{width:8px !important;margin:-1px 0 0 -4px !important;}
+  #sgf.sgf .sgf-ai{padding:0 12px 11px !important;font-size:10.5px !important;line-height:1.55 !important;}
+}
+@media(max-width:360px){#sgf.sgf .sgf-h{font-size:20px !important}#sgf.sgf .sgf-q{font-size:11.5px !important}}
+@media(prefers-reduced-motion:reduce){.sgf-a,.sgf-i{transition:none}}

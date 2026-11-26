@@ -1,0 +1,14 @@
+/* match the hero / offer typography */
+.sgp .sgp-tag{border:0 !important;background:none !important;padding:0 !important;font-size:11.5px !important;font-weight:800 !important;letter-spacing:.14em !important;color:#b0345f !important;}
+.sgp .sgp-h{margin-top:8px !important;font-weight:900 !important;font-size:30px !important;line-height:1.08 !important;letter-spacing:-1.1px !important;}
+.sgp .sgp-p{font-size:14.5px !important;font-weight:600 !important;color:#6b5a62 !important;line-height:1.5 !important;}
+.sgp .sgp-p b{color:#1c1218 !important;font-weight:800 !important;}
+.sgp .sgp-card .sgp-t{font-weight:900 !important;font-size:15px !important;letter-spacing:-.3px !important;}
+.sgp .sgp-card .sgp-go{font-weight:800 !important;font-size:12.5px !important;color:#6B2438 !important;}
+@media(min-width:900px){
+  .sgp .sgp-h{font-size:48px !important;letter-spacing:-1.8px !important;margin-top:10px !important;}
+  .sgp .sgp-p{font-size:17px !important;}
+  .sgp .sgp-card .sgp-t{font-size:18px !important;}
+  .sgp .sgp-card .sgp-go{font-size:14px !important;}
+}
+@media(max-width:360px){.sgp .sgp-h{font-size:27px !important}.sgp .sgp-card .sgp-t{font-size:14px !important}.sgp .sgp-card .sgp-go{font-size:11.5px !important}}

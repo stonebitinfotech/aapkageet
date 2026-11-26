@@ -1,0 +1,5 @@
+/* 11 Nov: second block cleanup, English + centered + one line under the button */
+html.sg-light #sgx .sgx-pr{justify-content:center !important;text-align:center !important}
+html.sg-light #sgx #sgxEta,html.sg-light #sgx .sgx-pay{display:none !important}
+#sgx .sg-eta2{display:block;margin:10px 0 0;font:700 12px/1.3 'Poppins',sans-serif;color:#3a1220;text-align:center}
+#sgx .sg-eta2 b{color:#0f7a3d;font-weight:800}

@@ -1,0 +1,15 @@
+/* VIDEO-FIRST variant (mobile): warning → reaction video → headline → name box */
+@container sgh (max-width:899px){
+  .sgh-in{gap:0;padding-top:16px;}
+  .sgh-copy{display:contents;}
+  .sgh-copy>*{text-align:center;}
+  .sgh-warn{order:1;}
+  .sgh-art{order:2;margin-top:14px;padding:0;}
+  .sgh-h{order:3;}
+  .sgh-p{order:4;}
+  .sgh-box{order:5;}
+  .sgh-trust{order:6;}
+  .sgh-phone{width:50%;max-width:220px;}
+  .sgh-chip.rv{display:none;}
+  .sgh-h{font-size:27px;margin-top:18px;}
+}

@@ -1,0 +1,14 @@
+# Keep text files with Linux line endings (the site's section HTML must stay byte-for-byte the same)
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.mp4 binary
+*.mp3 binary
+*.woff binary
+*.woff2 binary
+*.pdf binary

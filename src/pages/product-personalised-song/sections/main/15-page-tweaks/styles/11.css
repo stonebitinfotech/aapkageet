@@ -1,0 +1,6 @@
+/* 11 Nov: IG followers chip under the 45k line; guaranteed ETA line under the hero button */
+@container sgh (max-width:899px){ html.sg-bd #sgh .sbd-tl{display:flex !important;flex-direction:column;align-items:center;gap:8px} }
+#sgh .sbd-tl .sg-igmv{margin:0 !important}
+#sgh .sg-eta{display:block;margin:9px 0 0;font:700 12.5px/1.3 'Poppins',sans-serif;color:#3a1220;text-align:center;max-width:100%}
+#sgh .sg-eta b{color:#0f7a3d;font-weight:800}
+#sgh .sg-eta .sg-g{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:#e8f8ee;border:1px solid #c3ebd2;color:#0f7a3d;font-weight:800;font-size:11.5px}

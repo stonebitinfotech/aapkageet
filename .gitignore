@@ -1,0 +1,16 @@
+node_modules
+dist
+*.log
+
+# secrets — never commit (copy .env.example to .env on each machine)
+.env
+.env.*
+!.env.example
+
+# uploaded files live on the server, not in git
+server/uploads/
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

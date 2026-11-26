@@ -1,0 +1,107 @@
+[
+ {
+  "path": "/",
+  "id": "home",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/collections/all",
+  "id": "collections-all",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/collections",
+  "id": "collections",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/collections/frontpage",
+  "id": "collections-frontpage",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/cart",
+  "id": "cart",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/search",
+  "id": "search",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/pages/contact",
+  "id": "page-contact",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/pages/refund-policy",
+  "id": "page-refund-policy",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/pages/privacy-policy",
+  "id": "page-privacy-policy",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/pages/terms-conditions",
+  "id": "page-terms-conditions",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/pages/shipping-delivery-policy",
+  "id": "page-shipping-delivery-policy",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/pages/return-policy",
+  "id": "page-return-policy",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/pages/disclaimer",
+  "id": "page-disclaimer",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/products/15-000-playful-educational-worksheets-bundle-for-your-smart-kid😍",
+  "id": "product-15-000-playful-educational-worksheets-bundle-for-your-smart-kid",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/products/digital-product-selling-pro-course-advanced-edition",
+  "id": "product-digital-product-selling-pro-course-advanced-edition",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/products/digital-wedding-planner-budget-guest-list-tracker-spreadsheet",
+  "id": "product-digital-wedding-planner-budget-guest-list-tracker-spreadsheet",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/products/all-in-one-health-workout-planner💪💕",
+  "id": "product-all-in-one-health-workout-planner",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/products/sukoon-nights-baby-sleep-ebook",
+  "id": "product-sukoon-nights-baby-sleep-ebook",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/products/personalised-song-aapki-kahani-aapka-geet-❤️",
+  "id": "product-personalised-song",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/404",
+  "id": "not-found",
+  "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""
+ },
+ {
+  "path": "/checkout",
+  "id": "checkout",
+  "bodyAttrs": ""
+ }
+]

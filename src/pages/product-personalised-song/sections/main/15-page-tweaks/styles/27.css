@@ -1,0 +1,13 @@
+/* 11 Nov: LIVE strip looks live (red badge, pulsing dot, moving shine) */
+html.sg-light #sgxCd{position:relative;overflow:hidden}
+html.sg-light #sgxCd::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:sgShine 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes sgShine{0%{left:-40%}60%,100%{left:120%}}
+html.sg-light #sgxCd p{display:flex !important;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap}
+html.sg-light #sgxCd .sgx-live{display:none !important}
+html.sg-light #sgxCd .sgx-lt{display:inline-flex;align-items:center;gap:5px;padding:4px 9px 4px 8px;border-radius:999px;background:#e11d48;color:#fff !important;font:800 10.5px/1 'Poppins',sans-serif;letter-spacing:.08em;box-shadow:0 4px 10px -4px rgba(225,29,72,.7)}
+html.sg-light #sgxCd .sgx-lt::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:sgDot 1.2s ease-in-out infinite}
+@keyframes sgDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}
+html.sg-light #sgxCd p b{font-weight:800}
+html.sg-light #sgxCd p b .sg-num{display:inline-block;color:#b91c1c}
+html.sg-light #sgxCd p b .sg-num.pop{animation:sgPop .6s ease}
+@keyframes sgPop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}

@@ -1,0 +1,12 @@
+/* 15 Nov: second block order = heading, sub, name box, button, delivery line, price, checklist */
+html.sg-light #sgx .sgx-nm{display:block !important;width:100%;max-width:400px;margin:16px auto 12px !important}
+html.sg-light #sgx .sgx-nm label{position:absolute !important;width:1px !important;height:1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important}
+html.sg-light #sgx #sgxIn{display:block;width:100%;box-sizing:border-box;height:56px;padding:0 18px;border-radius:16px;border:2px solid #ecd3dc;background:#fff8fa;font:600 16px/1 'Poppins',sans-serif;color:#3a1220;outline:none;box-shadow:none}
+html.sg-light #sgx #sgxIn::placeholder{color:#b8909c;font-size:15px}
+html.sg-light #sgx #sgxIn:focus{border-color:#c2185b;background:#fff}
+html.sg-light #sgx #sgxBtn{width:100%;max-width:400px;margin-left:auto !important;margin-right:auto !important}
+html.sg-light #sgx .sg-eta2{margin:10px 0 4px !important}
+html.sg-light #sgx .sgx-pr{margin:10px 0 14px !important;align-items:center !important;gap:10px !important}
+html.sg-light #sgx .sgx-pr strong{font-size:24px !important;line-height:1 !important;color:#6B2438 !important}
+html.sg-light #sgx .sgx-pr s{font-size:14px !important}
+html.sg-light #sgx .sgx-pr small{font-size:11px !important;padding:4px 9px !important}

@@ -1,0 +1,9 @@
+/* 11 Nov: fit name box + price + button in the first mobile screen */
+@container sgh (max-width:899px){
+ html.sg-bd #sgh .sbd-cf{height:clamp(280px,77vw,300px) !important;margin:2px 0 26px !important}
+ html.sg-bd #sgh .sbd-cdots{bottom:-18px !important}
+ html.sg-bd #sgh .sgh-warn{margin:10px auto 6px !important}
+ html.sg-bd #sgh .sgh-h{margin:0 0 8px !important}
+ html.sg-bd #sgh .sbd-tl{margin:0 0 6px !important}
+ html.sg-bd #sgh .sgh-box{margin-top:6px !important}
+}

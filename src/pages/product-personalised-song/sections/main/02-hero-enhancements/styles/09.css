@@ -1,0 +1,14 @@
+/* exit (abandoned-form) popup: same wine/gold look as the page */
+.es-downsell.es-downsell-modal-content{background:radial-gradient(70% 45% at 50% 0%,rgba(255,210,63,.28) 0%,rgba(255,210,63,0) 70%),linear-gradient(160deg,#8a3358 0%,#5a2540 55%,#2a1421 100%) !important;background-image:radial-gradient(70% 45% at 50% 0%,rgba(255,210,63,.28) 0%,rgba(255,210,63,0) 70%),linear-gradient(160deg,#8a3358 0%,#5a2540 55%,#2a1421 100%) !important;border-radius:26px !important;box-shadow:0 40px 80px -30px rgba(0,0,0,.7) !important;border:0 !important;overflow:hidden;}
+.es-downsell.es-downsell-modal-content *{font-family:'Poppins',sans-serif !important;}
+.es-downsell .es-downsell-content{padding:26px 18px 20px !important;}
+.es-downsell .es-downsell-header{margin-bottom:6px !important;}
+.es-downsell .es-downsell-header__title{color:#fff !important;font-size:28px !important;font-weight:900 !important;letter-spacing:-.8px !important;line-height:1.1 !important;}
+.es-downsell .es-downsell-header__subtitle{margin-top:8px !important;color:rgba(255,255,255,.82) !important;font-size:14px !important;font-weight:600 !important;line-height:1.45 !important;}
+.es-downsell .es-downsell-header__description{color:#ffd23f !important;font-size:17px !important;font-weight:800 !important;}
+.es-downsell .es-downsell-badge-container{margin:14px 0 !important;}
+.es-downsell .es-downsell-badge{width:auto !important;height:auto !important;min-width:0 !important;margin:0 auto !important;padding:14px 26px !important;clip-path:none !important;-webkit-mask:none !important;mask:none !important;border-radius:18px !important;border:2px dashed rgba(42,20,33,.35) !important;background:linear-gradient(135deg,#ffe27a 0%,#ffd23f 45%,#f0b429 100%) !important;box-shadow:0 18px 30px -14px rgba(0,0,0,.6),inset 0 0 0 4px rgba(255,255,255,.35) !important;transform:rotate(-2deg);}
+.es-downsell .es-downsell-badge::before,.es-downsell .es-downsell-badge::after{display:none !important;}
+.es-downsell .es-downsell-badge__text{color:#2a1421 !important;font-size:30px !important;font-weight:900 !important;letter-spacing:-.5px !important;white-space:nowrap;}
+.es-downsell .es-downsell-content .es-downsell-content{padding:0 !important;color:#fff !important;font-size:14.5px !important;font-weight:700 !important;}
+.es-downsell .es-downsell-buttons{width:100%;}

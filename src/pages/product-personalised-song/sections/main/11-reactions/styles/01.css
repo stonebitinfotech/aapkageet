@@ -1,0 +1,30 @@
+.sgv{--wine:#6B2438;--ink:#1c1218;--mute:#6b5a62;--line:#f1d3dd;
+  position:relative;left:50%;margin-left:-50vw;width:100vw;flex:0 0 auto;max-width:none;min-width:0;background:#fff;padding:40px 0 44px;box-sizing:border-box;font-family:'Poppins',sans-serif;color:var(--ink);overflow:hidden;}
+.sgv *{box-sizing:border-box;font-family:'Poppins',sans-serif;}
+.sgv-top{text-align:center;padding:0 14px;}
+.sgv-tag{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:8px 20px;background:#fff;color:var(--wine);font-weight:800;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;}
+.sgv-h{margin:20px auto 0;max-width:820px;font-weight:800;font-size:27px;line-height:1.16;letter-spacing:-.7px;color:var(--ink);text-wrap:balance;}
+.sgv-h span{background:linear-gradient(90deg,#7a2f52 0%,#a8433f 55%,#d98a4a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+.sgv-p{margin:10px auto 0;max-width:560px;font-size:14px;line-height:1.55;color:var(--mute);}
+.sgv-mask{margin-top:26px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);}
+.sgv-track{display:flex;width:max-content;animation:sgvScroll 38s linear infinite;}
+.sgv-mask:hover .sgv-track{animation-play-state:paused;}
+@keyframes sgvScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sgv-card{flex:0 0 268px;margin-right:12px;background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px;}
+.sgv-stars{display:flex;gap:2px;}
+.sgv-stars svg{width:15px;height:15px;fill:#dd9200;}
+.sgv-text{margin:11px 0 12px;font-size:13.5px;line-height:1.6;color:#3d2f36;font-weight:500;}
+.sgv-name{margin:0;font-size:12.5px;font-weight:800;color:var(--wine);}
+@media(min-width:760px){
+  .sgv{padding:64px 0 70px;}
+  .sgv-tag{font-size:13px;padding:9px 22px;}
+  .sgv-h{font-size:46px;margin-top:24px;}
+  .sgv-p{font-size:18px;margin-top:12px;max-width:700px;}
+  .sgv-mask{margin-top:40px;}
+  .sgv-card{flex-basis:340px;margin-right:18px;padding:24px;border-radius:26px;}
+  .sgv-stars svg{width:18px;height:18px;}
+  .sgv-text{font-size:16px;}
+  .sgv-name{font-size:14px;}
+}
+@media(max-width:360px){.sgv-h{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.sgv-track{animation:none}.sgv-mask{overflow-x:auto}}

@@ -1,0 +1,11 @@
+/* 11 Nov: WhatsApp screenshots block tidy */
+@media (max-width:899px){
+ html.sg-light .sar-real{margin-bottom:6px !important;padding-bottom:0 !important}
+ html.sg-light #sgd{padding-top:6px !important;padding-bottom:6px !important;margin-top:0 !important;margin-bottom:0 !important}
+ html.sg-light .sar-cta{margin-top:14px !important;padding-top:0 !important}
+}
+html.sg-light #sarBtn{font-family:'Poppins',sans-serif !important;font-weight:800 !important;font-size:17px !important;letter-spacing:-.01em;display:flex !important;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 20px 9px !important;line-height:1.15 !important;border-radius:999px !important}
+html.sg-light #sarBtn small{display:block;font:700 11.5px/1.1 'Poppins',sans-serif;opacity:.75}
+html.sg-light .sar-cta .sar-note{display:none !important}
+.sar-cta .sg-eta3{display:block;margin:10px 0 0;font:700 12px/1.3 'Poppins',sans-serif;color:#3a1220;text-align:center}
+.sar-cta .sg-eta3 b{color:#0f7a3d;font-weight:800}

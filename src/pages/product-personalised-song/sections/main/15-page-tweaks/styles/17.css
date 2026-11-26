@@ -1,0 +1,6 @@
+@container sgh (max-width:899px){
+ #sgh .sbd-cd .sbd-ct{font-size:9.5px !important;padding:4px 7px !important;top:9px !important;left:8px !important;max-width:calc(100% - 52px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #sgh .sbd-cd .sbd-cs{width:28px !important;height:28px !important;top:8px !important;right:8px !important}
+ #sgh .sbd-cd .sbd-cs svg{width:14px !important;height:14px !important}
+ #sgh .sbd-cd .sbd-cn{font-size:12px !important;line-height:1.25 !important;padding:26px 10px 10px !important}
+}

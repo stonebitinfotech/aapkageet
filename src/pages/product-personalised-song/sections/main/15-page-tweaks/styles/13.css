@@ -1,0 +1,2 @@
+/* 11 Nov: hero name label hidden visually (kept for screen readers); instruction moved into the placeholder */
+#sgh label[for="sghName"]{position:absolute !important;width:1px !important;height:1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important;margin:0 !important;padding:0 !important}

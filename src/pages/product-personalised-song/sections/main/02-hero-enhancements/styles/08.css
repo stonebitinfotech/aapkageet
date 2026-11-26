@@ -1,0 +1,11 @@
+/* hero video on real phones: no native play glyph, clear sound pill, own tap-to-play button */
+#sghVid::-webkit-media-controls-start-playback-button,#sghVid2::-webkit-media-controls-start-playback-button,#sghVid3::-webkit-media-controls-start-playback-button{display:none !important;-webkit-appearance:none;}
+#sghVid::-webkit-media-controls,#sghVid2::-webkit-media-controls,#sghVid3::-webkit-media-controls{display:none !important;}
+.sgh-scr{cursor:pointer;}
+.sgh-snd{background:#fff !important;color:#6B2438 !important;padding:6px 10px !important;font-size:11.5px !important;font-weight:800 !important;box-shadow:0 6px 16px -6px rgba(0,0,0,.5);animation:sghSndP 2.2s ease-in-out infinite;}
+.sgh-snd svg{fill:#6B2438 !important;width:14px !important;height:14px !important;}
+.sgh-snd span{display:inline !important;}
+@keyframes sghSndP{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.sgh-anim{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:inherit;}
+.sgh-anim[hidden]{display:none;}
+@media(max-width:899px){.sgh-tag{display:none !important;}.sgh-top{justify-content:flex-end !important;}}

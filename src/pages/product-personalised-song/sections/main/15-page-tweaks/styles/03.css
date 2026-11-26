@@ -1,0 +1,6 @@
+html.sg-light #sgoBtn,html.sg-light #sgsBtn,html.sg-light #sgdBtn,html.sg-light #sgtBtn,html.sg-light #sgmBtn{background:linear-gradient(180deg,#ffdc55 0%,#f6b800 100%) !important;color:#4a1424 !important;box-shadow:0 14px 24px -12px rgba(190,130,0,.8) !important;border:0 !important}
+html.sg-light #sgoBtn *,html.sg-light #sgsBtn *,html.sg-light #sgdBtn *,html.sg-light #sgtBtn *,html.sg-light #sgmBtn *{color:#4a1424 !important}
+html.sg-light #sgoBtn svg,html.sg-light #sgdBtn svg{fill:#4a1424 !important;stroke:#4a1424}
+html.sg-light #sgx .sgx-nm{display:none !important}
+.sg-fix{display:flex;align-items:center;justify-content:center;gap:5px;margin:8px 0 0;font:700 12px/1.2 'Poppins',sans-serif;color:#0f7a3d;text-align:center}
+.sg-fix b{font-weight:800}

@@ -1,0 +1,11 @@
+.section-template--28565731541092__cart-footer-padding {
+    padding-top: 15px;
+    padding-bottom: 30px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-template--28565731541092__cart-footer-padding {
+      padding-top: 20px;
+      padding-bottom: 40px;
+    }
+  }

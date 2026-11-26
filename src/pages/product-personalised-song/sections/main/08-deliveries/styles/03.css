@@ -1,0 +1,10 @@
+/* block 4: full-width like the rest, less text, same typography */
+.sgd .sgd-card{border:0 !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important;padding:28px 0 26px !important;}
+.sgd .sgd-card::before,.sgd .sgd-card::after{display:none !important;}
+.sgd .sgd-stats{display:none !important;}
+.sgd .sgd-tag{background:none !important;box-shadow:none !important;padding:0 !important;color:#b0345f !important;font-size:11.5px !important;letter-spacing:.14em !important;gap:6px !important;}
+.sgd .sgd-h{font-weight:900 !important;font-size:30px !important;line-height:1.08 !important;letter-spacing:-1.1px !important;margin-top:8px !important;}
+.sgd .sgd-p{font-size:14.5px !important;font-weight:600 !important;}
+.sgd .sgd-wrap{margin-top:16px !important;}
+@media(min-width:900px){.sgd .sgd-h{font-size:48px !important;letter-spacing:-1.8px !important}.sgd .sgd-p{font-size:17px !important}.sgd .sgd-card{padding:56px 0 50px !important}}
+@media(max-width:360px){.sgd .sgd-h{font-size:27px !important}}

@@ -1,0 +1,6 @@
+/* 11 Nov: LIVE strip in brand maroon instead of yellow */
+html.sg-light #sgxCd{background:linear-gradient(90deg,#3b0d1f 0%,#6b1a3a 50%,#3b0d1f 100%) !important;border:0 !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px -14px rgba(60,10,30,.8) !important}
+html.sg-light #sgxCd::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent) !important}
+html.sg-light #sgxCd p,html.sg-light #sgxCd p b{color:#fff !important}
+html.sg-light #sgxCd p b .sg-num{color:#ffd23f !important}
+html.sg-light #sgxCd .sgx-lt{background:#e11d48 !important;box-shadow:0 0 0 3px rgba(225,29,72,.25),0 4px 12px -4px rgba(225,29,72,.9) !important}

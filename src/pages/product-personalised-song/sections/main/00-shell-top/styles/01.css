@@ -1,0 +1,11 @@
+.section-template--28565731803236__main-padding {
+      padding-top: 0px;
+      padding-bottom: 9px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-template--28565731803236__main-padding {
+        padding-top: 0px;
+        padding-bottom: 12px;
+      }
+    }

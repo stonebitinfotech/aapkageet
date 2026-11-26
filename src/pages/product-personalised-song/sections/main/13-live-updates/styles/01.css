@@ -1,0 +1,170 @@
+/* bigger hero phone on phones/tablets during the Diwali phase (was 228px tall) */
+@container sgh (max-width:899px){ html.dwl-on body #sgh .sgh-phone{--dwl-ph:350px !important;} }
+@media (max-width:479px){ html.dwl-on body #sgh .sgh-phone{--dwl-ph:320px !important;border-radius:32px;padding:8px;} html.dwl-on body #sgh .sgh-phone .sgh-scr{border-radius:25px;} }
+@media (max-width:360px){ html.dwl-on body #sgh .sgh-phone{--dwl-ph:290px !important;} }
+/* Bhai Dooj phase: app-style delivery header, same maroon as the hero so it reads as part of the page (sticky; gets a shadow once scrolled) */
+#sgdBox{all:unset;box-sizing:border-box;display:block !important;position:sticky;top:0;z-index:60;width:100%;padding:12px 0 8px;background:#8c1340 !important;font-family:'Poppins',sans-serif;color:#fff;text-align:left;transition:padding .2s ease,box-shadow .2s ease}
+#sgdBox .sgd-in{display:flex;align-items:center;gap:10px;max-width:1180px;margin:0 auto;padding:0 18px}
+#sgdBox .sgd-ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#ffd86e 0%,#f0a62a 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px -3px rgba(0,0,0,.45);transition:all .2s ease}
+#sgdBox .sgd-ic svg{width:19px;height:19px;fill:#5a1a2c}
+#sgdBox .sgd-l{flex:1 1 auto;min-width:0}
+#sgdBox .sgd-m{display:flex;align-items:center;gap:8px;font-size:18px;line-height:1.15;font-weight:800;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+#sgdBox .sgd-n{display:block;font-size:12px;margin-top:2px !important;line-height:1.3;color:rgba(255,236,214,.85);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:20px;transition:all .2s ease}
+#sgdBox .sgd-n b{font-weight:800;color:#ffd23f}
+#sgdBox .sgd-c{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:10.5px;font-weight:800;color:#fff;line-height:1}
+#sgdBox .sgd-c i{display:block;width:7px;height:7px;border-radius:50%;background:#22c55e;animation:sgdP 1.6s infinite}
+@keyframes sgdP{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+@media (max-width:360px){#sgdBox .sgd-m{font-size:15.5px}#sgdBox .sgd-n{font-size:11px}}
+/* Bhai Dooj phase: Diwali decor off, Bhai Dooj look on */
+html.sg-bd .dwl-post, html.sg-bd .dwl-gl, html.sg-bd #sgh .dwl > svg, html.sg-bd .dwl-em, html.sg-bd #sgh .dwl-cb{display:none !important}
+html.sg-bd #sgh::before, html.sg-bd #sgh::after, html.sg-bd #sgh .sgh-box::before, html.sg-bd #sgh .sgh-box::after{content:none !important;display:none !important}
+html.sg-bd body #sgh .sgh-in{padding-top:14px !important}
+@media (min-width:900px){html.sg-bd body #sgh .sgh-in{padding-top:30px !important}}
+#sgh .sbd-gar{display:block;position:relative;z-index:2;height:10px;margin:4px 18px 2px;pointer-events:none;opacity:.85;background:radial-gradient(circle,#f5c04a 1.8px,transparent 2.3px) center/13px 10px repeat-x}
+#sgh .sbd-ban{order:2;display:flex;flex-wrap:wrap;align-items:stretch;position:relative;z-index:2;overflow:hidden;margin:4px 0 16px;border-radius:20px;background:#7e1337;border:1px solid rgba(245,192,74,.45);min-height:0;box-shadow:0 18px 34px -20px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.06);text-align:left}
+#sgh .sbd-t{flex:1 1 54%;display:flex;flex-direction:column;justify-content:center;padding:14px 0 14px 18px;min-width:0;position:relative;z-index:2}
+#sgh .sbd-t small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.22em;color:#f7d9a0;text-transform:uppercase}
+#sgh .sbd-bd{display:inline-block;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800;font-size:17px;letter-spacing:0;text-transform:none;line-height:1;vertical-align:-1px;margin-left:3px;background-image:linear-gradient(100deg,#d38f22 0%,#f5c04a 22%,#fff6d6 34%,#f5c04a 46%,#d38f22 70%,#f5c04a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sbdFoil 4.5s ease-in-out infinite}
+#sgh .sbd-h{display:block;margin:8px 0 2px;font-family:'Poppins',sans-serif;font-weight:900;font-size:24px;line-height:1.12;color:#ffd23f;white-space:nowrap;letter-spacing:-.01em;text-shadow:0 6px 22px rgba(255,190,60,.25)}
+#sgh .sbd-h mark{display:inline-block;margin-top:3px;padding:0 .18em;border-radius:.18em .4em .25em .45em;background:#ffd23f;color:#5a1a2c;transform:rotate(-1.5deg)}
+#sgh .sbd-t span{display:block;font-size:12px;line-height:1.35;color:rgba(255,236,214,.88);font-weight:600}
+#sgh .sbd-a{flex:0 0 46%;position:relative;min-height:126px}
+#sgh .sbd-a img{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:none;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
+@media (min-width:900px){#sgh .sbd-ban{max-width:560px;min-height:150px}#sgh .sbd-a{min-height:150px}#sgh .sbd-h{font-size:30px}}
+/* Bhai Dooj phase, phone/tablet layout: no Warning pill; banner -> headline -> name box first, video after the box */
+@container sgh (max-width:899px){
+ html.sg-bd #sgh .sbd-tl{order:4 !important}
+ html.sg-bd #sgh .sgh-warn{order:5 !important;justify-self:center;margin:2px auto 6px !important}
+ html.sg-bd #sgh .sgh-art{order:1 !important;margin:2px 0 10px}
+ html.sg-bd #sgh .sgh-h{order:3 !important}
+ html.sg-bd #sgh .sgh-box{order:7 !important}
+ html.sg-light #sgh .sgh-phone{width:45% !important;max-width:176px !important;border-radius:28px !important;padding:7px !important}
+ html.sg-light #sgh .sgh-phone .sgh-scr{border-radius:22px !important}
+ html.sg-light #sgh #sghCap{font-size:14px !important;line-height:1.3 !important}
+ html.sg-light #sgh .sgh-snd{transform:scale(.85);transform-origin:top right}
+ html.sg-light #sgh .sgh-h{margin-bottom:6px !important}
+ html.sg-light #sgh .sbd-strip{margin-top:16px}
+ html.sg-bd #sgh .sgh-trust{order:8 !important}
+ html.sg-bd #sgh .sbd-ban{margin-top:0}
+}
+/* Bhai Dooj phase: premium touches */
+@keyframes sbdFoil{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+#sgh .sbd-cd{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;margin-top:9px;align-self:flex-start;padding:5px 10px 5px 8px;border-radius:999px;background:rgba(0,0,0,.22);border:1px solid rgba(245,192,74,.4);font-size:11px;font-weight:700;color:#ffe9b8;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+#sgh .sbd-cd em{font-style:normal;color:#fff;font-weight:800}
+#sgh .sbd-glow{position:absolute;left:44%;top:46%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(circle,rgba(255,206,110,.55) 0%,rgba(255,206,110,0) 65%);animation:sbdGlow 2.6s ease-in-out infinite;pointer-events:none;z-index:1;mix-blend-mode:screen}
+@keyframes sbdGlow{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+#sgh .sbd-sp{position:absolute;z-index:3;width:10px;height:10px;pointer-events:none;background:radial-gradient(circle,#fff6d6 0 1.5px,transparent 2px),conic-gradient(from 45deg,transparent 0 22%,rgba(255,236,180,.95) 25%,transparent 28% 47%,rgba(255,236,180,.95) 50%,transparent 53% 72%,rgba(255,236,180,.95) 75%,transparent 78% 97%,rgba(255,236,180,.95) 100%);border-radius:50%;animation:sbdTw 2.4s ease-in-out infinite}
+@keyframes sbdTw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+#sgh .sbd-ban::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 90% at 0% 0%,rgba(255,215,140,.16),transparent 55%);z-index:1}
+html.sg-bd #sgh .sgh-box{box-shadow:0 0 0 2px rgba(245,192,74,.6),0 0 38px -8px rgba(245,192,74,.6),0 28px 46px -26px rgba(0,0,0,.65) !important;animation:sbdBox 3.2s ease-in-out infinite}
+@keyframes sbdBox{0%,100%{box-shadow:0 0 0 2px rgba(245,192,74,.55),0 0 30px -10px rgba(245,192,74,.5),0 28px 46px -26px rgba(0,0,0,.65)}50%{box-shadow:0 0 0 2px rgba(245,192,74,.8),0 0 44px -6px rgba(245,192,74,.75),0 28px 46px -26px rgba(0,0,0,.65)}}
+html.sg-bd #sgh .sgh-h{text-shadow:0 8px 30px rgba(255,190,60,.22)}
+@media (prefers-reduced-motion:reduce){#sgh .sbd-bd,#sgh .sbd-glow,#sgh .sbd-sp,html.sg-bd #sgh .sgh-box{animation:none !important}}
+html.sg-bd #sgh #sghEta{display:none !important}
+html.sg-bd #sgh .sgh-p{display:block !important;margin:14px auto 12px !important;text-align:center;font-size:15px;line-height:1.5}
+html.sg-bd #sgh .sgh-h{margin-bottom:4px}
+#sgh .sbd-live{order:99;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:7px;margin:10px 0 0;padding:7px 10px;border-radius:12px;background:#effaf3;border:1px solid #c9ecd6;font-size:12px;line-height:1.3;color:#1d5c37;font-weight:600}
+#sgh .sbd-live b{font-weight:800;color:#0f7a3d}
+#sgh .sbd-live i{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#16a34a;animation:sgdP 1.6s infinite}
+#sgh .sbd-oc{flex:0 0 100%;display:flex;justify-content:space-between;gap:4px;padding:8px 10px 10px;position:relative;z-index:2;background:rgba(0,0,0,.18);border-top:1px solid rgba(245,192,74,.25)}
+#sgh .sbd-oc i{flex:1 1 auto;text-align:center;font-style:normal;font-size:9.5px;font-weight:700;color:#ffe9b8;padding:4px 3px;letter-spacing:-.01em;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(245,192,74,.35);white-space:nowrap}
+/* ===== Bhai Dooj phase, LIGHT look: Diwali maroon mode switched off, page back on the normal brand design ===== */
+html.sg-light #sgdBox{position:relative !important;top:auto;background:transparent !important;color:#3a1220;border:0 !important;border-radius:0 !important;box-shadow:none !important;padding:14px 0 2px !important}
+html.sg-light #sgdBox .sgd-m{color:#5a1a2c}
+html.sg-light #sgdBox .sgd-n{color:#7a5a63}
+html.sg-light #sgdBox .sgd-n b{color:#c2185b}
+html.sg-light #sgdBox .sgd-c{background:#eaf8ef;border-color:#bfe8cd;color:#0f7a3d}
+html.sg-light #sgh .sbd-gar, html.sg-light #sgh .sbd-glow, html.sg-light #sgh .sbd-sp{display:none !important}
+html.sg-light #sgh .sbd-ban{background:#ffe7cf;border:1px solid #f6d2b0;box-shadow:0 14px 28px -20px rgba(150,70,30,.55)}
+html.sg-light #sgh .sbd-ban::after{background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.45),transparent 55%)}
+html.sg-light #sgh .sbd-t small{color:#9a5a3a}
+html.sg-light #sgh .sbd-bd{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#a3123f;animation:none;filter:none}
+html.sg-light #sgh .sbd-h{color:#5a1a2c;text-shadow:none}
+html.sg-light #sgh .sbd-h mark{background:#ffd23f;color:#5a1a2c}
+html.sg-light #sgh .sbd-a img{-webkit-mask-image:none;mask-image:none}
+html.sg-light #sgh .sbd-oc{background:rgba(255,255,255,.55);border-top:1px solid #f6d2b0}
+html.sg-light #sgh .sbd-oc i{color:#6b2438;background:#fff;border-color:#f0c9a8}
+html.sg-light #sgh .sgh-box{animation:none !important;box-shadow:0 22px 40px -26px rgba(110,44,74,.55) !important}
+html.sg-light body #sgh .sgh-in{padding-top:12px !important}
+html.sg-light body #sgh{margin-top:0 !important}
+html.sg-light #sarBtn, html.sg-light .sgb-btn{background:linear-gradient(180deg,#ffdc55 0%,#f6b800 100%) !important;color:#4a1424 !important;box-shadow:0 14px 24px -12px rgba(190,130,0,.8) !important;border:0 !important}
+html.sg-light #sarBtn *, html.sg-light .sgb-btn *{color:#4a1424 !important}
+
+.sar-real{background:#fff;text-align:center;padding:30px 16px 0;margin:0 !important}
+.sar-real .sar-when{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#a35c00;font-family:'Poppins',sans-serif}
+.sar-real b{display:block;margin-top:4px;font-size:20px;font-weight:800;line-height:1.25;color:#1c1218;font-family:'Poppins',sans-serif}
+.sar-real p{margin:4px 0 0;font-size:13px;color:#6b5a62;font-family:'Poppins',sans-serif}
+#sar.sar-has-real{padding-bottom:0 !important}
+#sgd.sar-merged{background:#fff !important;margin-top:0 !important;padding-top:6px !important}
+#sgd.sar-merged .sgd-top, #sgd.sar-merged .sgd-cta{display:none !important}
+.sar-cta{background:#fff;padding:10px 16px 44px;margin:0 !important;text-align:center;font-family:'Poppins',sans-serif}
+
+html.sg-light #sgxBtn{background:linear-gradient(180deg,#ffdc55 0%,#f6b800 100%) !important;color:#4a1424 !important;box-shadow:0 16px 28px -14px rgba(190,130,0,.85) !important;border:0 !important}
+html.sg-light #sgxBtn *{color:#4a1424 !important}
+#sgh .sbd-tl{display:flex;justify-content:center;align-items:center;flex-wrap:nowrap;gap:6px;margin:2px 0 8px;font-size:12px;font-weight:700;color:#5a4650}
+#sgh .sbd-tl b{color:#e0a100;letter-spacing:1px}
+#sgh .sbd-tl span{white-space:nowrap}
+@container sgh (min-width:900px){#sgh .sbd-tl{justify-content:flex-start}}
+
+html.sg-light #sgh .sgh-price.sbd-pr{display:flex !important;align-items:center;justify-content:center;gap:10px;margin:4px 0 12px !important}
+html.sg-light #sgh .sgh-price.sbd-pr *::before,html.sg-light #sgh .sgh-price.sbd-pr *::after,html.sg-light #sgh .sgh-price.sbd-pr::before{content:none !important;display:none !important}
+html.sg-light #sgh .sgh-price.sbd-pr s{font-size:14px;font-weight:700;color:#9a8a92}
+html.sg-light #sgh .sgh-price.sbd-pr b{font-size:22px;font-weight:900;color:#6B2438;letter-spacing:-.5px;line-height:1}
+html.sg-light #sgh .sgh-price.sbd-pr i{font-style:normal;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#e5f6ec;color:#17733f;letter-spacing:.02em}
+html.sg-light #sgh #sghGo{background:linear-gradient(180deg,#ffdc55 0%,#f6b800 100%) !important;color:#4a1424 !important;box-shadow:0 16px 28px -14px rgba(190,130,0,.85),inset 0 -2px 0 rgba(0,0,0,.08) !important;border:0 !important}
+html.sg-light #sgh #sghGo *{color:#4a1424 !important}
+
+html.sg-light #sgh .sgh-price.sbd-pr{margin:12px 0 4px !important;justify-content:center}
+html.sg-light .sgx-lt::after{content:none !important}
+html.sg-light .sgx-lt{font-size:10.5px !important;letter-spacing:.14em !important;margin-right:2px}
+#sgh .sbd-strip{all:unset;box-sizing:border-box;position:relative;z-index:3;display:flex !important;align-items:center;gap:9px;width:calc(100% - 32px);max-width:560px;margin:22px auto 0;padding:5px 6px 5px 5px;border-radius:14px;background:#ffe7cf !important;border:1px solid #f6d2b0;color:#5a1a2c;font-family:'Poppins',sans-serif;text-align:left;cursor:pointer;box-shadow:0 6px 14px -10px rgba(150,70,30,.55)}
+#sgh .sbd-strip img{flex:0 0 auto;width:40px;height:40px;border-radius:10px;object-fit:cover;object-position:70% 40%;display:block;max-width:none}
+#sgh .sbd-strip span{flex:1 1 auto;min-width:0;line-height:1.25}
+#sgh .sbd-strip span small{display:block;font-size:11px;color:#7a4a55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sgh .sbd-strip span b{display:block;font-size:13px;font-weight:800;color:#a3123f}
+#sgh .sbd-strip em{flex:0 0 auto;font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:#8c1340;padding:7px 11px;border-radius:10px}
+@media (min-width:900px){#sgh .sbd-strip{margin:16px auto 0}}
+html.sg-light #sgdBox{padding:12px 0 6px !important}
+#sgdBox .sgd-in{gap:12px;padding:0 18px;align-items:flex-end}
+#sgdBox .sgd-ic{display:none !important}
+#sgdBox .sgd-k{display:block;font-size:11.5px;line-height:1;font-weight:800;letter-spacing:.02em;color:#7a5a63;margin:0 0 3px}
+html.sg-light #sgdBox .sgd-m{display:block;font-size:31px;line-height:1;font-weight:900;letter-spacing:-.035em;color:#1c0b12}
+html.sg-light #sgdBox .sgd-n{display:flex;align-items:center;gap:5px;margin-top:5px !important;font-size:12.5px;font-weight:700;color:#3a1220;max-height:none}
+html.sg-light #sgdBox .sgd-n svg{width:14px;height:14px;flex:0 0 auto}
+html.sg-light #sgdBox .sgd-n b{color:#1c0b12;font-weight:800}
+html.sg-light #sgdBox .sgd-c{margin-bottom:4px;padding:7px 10px;font-size:11.5px;background:#fff;border:1px solid #f1dfe4;color:#0f7a3d;box-shadow:0 4px 14px -6px rgba(90,26,44,.35)}
+#sgh .sbd-cf{display:none}
+@container sgh (max-width:899px){
+ html.sg-bd #sgh .sbd-cf{display:block;order:1 !important;position:relative;width:100%;height:clamp(300px,84vw,350px);margin:6px 0 24px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+ html.sg-bd #sgh .sbd-cf + .sgh-art{display:none !important}
+ #sgh .sbd-cd{position:absolute;top:50%;left:50%;height:100%;aspect-ratio:9/16;max-height:100%;border-radius:22px;overflow:hidden;background:#2a0f19;box-shadow:0 18px 40px -18px rgba(60,10,30,.55);transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s,opacity .45s;will-change:transform}
+ #sgh .sbd-cd video,#sgh .sbd-cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+ #sgh .sbd-cd[data-r="0"]{transform:translate(-50%,-50%) scale(1);z-index:3;filter:none;opacity:1}
+ #sgh .sbd-cd[data-r="-1"]{transform:translate(-112%,-50%) scale(.8);z-index:2;filter:blur(2.5px);opacity:.6}
+ #sgh .sbd-cd[data-r="1"]{transform:translate(12%,-50%) scale(.8);z-index:2;filter:blur(2.5px);opacity:.6}
+ #sgh .sbd-cd .sbd-cs{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(20,8,12,.55);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;z-index:2;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+ #sgh .sbd-cd .sbd-cs svg{width:17px;height:17px;fill:#fff}
+ #sgh .sbd-cd .sbd-ct{position:absolute;top:12px;left:10px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.92);font:800 10.5px/1 'Poppins',sans-serif;color:#5a1a2c;z-index:2}
+ #sgh .sbd-cd .sbd-cn{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 12px;background:linear-gradient(transparent,rgba(20,6,12,.82));font:800 14px/1.25 'Poppins',sans-serif;color:#fff;z-index:2;white-space:normal;text-align:left}
+ #sgh .sbd-cd .sbd-cn em{font-style:normal;color:#ffd23f}
+ #sgh .sbd-cd[data-r="0"] .sbd-cn::before{content:"";display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.25);margin-bottom:8px;background-image:linear-gradient(#ffd23f,#ffd23f);background-repeat:no-repeat;background-size:var(--p,0%) 100%}
+ #sgh .sbd-ca{position:absolute;top:50%;z-index:5;width:38px;height:38px;margin-top:-19px;border-radius:50%;border:0;background:#fff;color:#2a0f19;font:700 20px/1 sans-serif;box-shadow:0 6px 16px -6px rgba(60,10,30,.45);display:flex;align-items:center;justify-content:center;padding:0 0 2px}
+ #sgh .sbd-ca.p{left:calc(50% - 28vw - 19px)}#sgh .sbd-ca.n{right:calc(50% - 28vw - 19px)}
+ #sgh .sbd-cdots{position:absolute;left:0;right:0;bottom:-16px;display:flex;justify-content:center;gap:6px}
+ #sgh .sbd-cdots i{width:6px;height:6px;border-radius:3px;background:#e9c9d3;transition:all .3s}
+ #sgh .sbd-cdots i.on{width:18px;background:#c2185b}
+}
+#sgdBox .sgd-ic{display:none!important}
+html.sg-light #sgdBox{padding:14px 0 4px!important}
+#sgdBox .sgd-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px}
+#sgdBox .sgd-k{display:block;font:800 12px/1 'Poppins',sans-serif;color:#8a6670;margin:0 0 4px}
+html.sg-light #sgdBox .sgd-m{display:block;font-size:34px;line-height:.95;font-weight:900;letter-spacing:-.04em;color:#1c0b12}
+html.sg-light #sgdBox .sgd-n{display:flex;align-items:center;gap:6px;margin-top:7px!important;font-size:12.5px;font-weight:700;color:#5a3a43;max-height:none}
+#sgdBox .sgd-n svg{width:15px;height:15px;flex:0 0 auto}
+#sgdBox .sgd-n b{color:#1c0b12;font-weight:800}
+#sgdBox .sgd-x{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border-radius:20px;background:#fff;border:1px solid #f1dfe4;box-shadow:0 8px 22px -10px rgba(90,26,44,.45);color:#0f7a3d}
+#sgdBox .sgd-x svg{width:18px;height:18px;margin-bottom:3px}
+#sgdBox .sgd-x b{font:900 14px/1 'Poppins',sans-serif;color:#1c0b12;letter-spacing:-.02em}
+#sgdBox .sgd-x small{font:700 9px/1 'Poppins',sans-serif;color:#0f7a3d;margin-top:2px;letter-spacing:.04em;text-transform:uppercase}
+html.sg-light #sgdBox .sgd-m{background:linear-gradient(90deg,#7a2f52 0%,#a8433f 55%,#d98a4a 100%);-webkit-background-clip:text;background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent;width:max-content;max-width:100%;padding-bottom:2px}
+#sgh .sbd-cd[data-r="9"]{transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:1;pointer-events:none}

@@ -1,0 +1,4 @@
+#sgv .sgv-card.sgv-wa .sgv-wab{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#e8f8ee;border:1px solid #c3ebd2;color:#0f7a3d;font:800 10.5px/1 'Poppins',sans-serif;letter-spacing:.02em}
+#sgv .sgv-card.sgv-wa .sgv-wab svg{width:12px;height:12px;flex:0 0 auto}
+#sgv .sgv-card.sgv-wa .sgv-text{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+#sgv .sgv-card.sgv-wa .sgv-name small{font-weight:600;opacity:.7;margin-left:4px}
