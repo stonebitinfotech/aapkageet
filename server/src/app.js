@@ -17,7 +17,15 @@ export function createApp() {
   const app = express();
   app.set('trust proxy', 1); // behind Nginx on the VPS
 
-  app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
+  app.use(helmet({
+    contentSecurityPolicy: false,
+    crossOriginEmbedderPolicy: false,
+    // Razorpay opens bank / UPI / card OTP pages in a popup and needs to hear back from it when the payment is done;
+    // "same-origin" cut that link, so paid orders were never confirmed on the site
+    crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
+    // live Razorpay checks the payment comes from the website approved in the account; "no-referrer" hid it
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+  }));
   app.use(cors({ origin: [env.siteUrl, ...env.corsOrigins], credentials: true }));
   app.use(compression());
   app.use(morgan(env.isProduction ? 'combined' : 'dev'));
