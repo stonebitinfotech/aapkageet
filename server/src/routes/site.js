@@ -3,7 +3,7 @@ import path from 'node:path';
 import { Router } from 'express';
 import { env } from '../config/env.js';
 import { asyncHandler } from '../utils/http.js';
-import { resolvePath, siteData, injectHtml, sitemap } from '../services/site.js';
+import { resolvePath, siteData, injectHtml, sitemap, customCode, injectCustomCode } from '../services/site.js';
 import { getSettings } from '../models/Setting.js';
 
 /*
@@ -48,8 +48,10 @@ router.get(/.*/, asyncHandler(async (req, res, next) => {
   if (resolved.redirect) return res.redirect(301, resolved.redirect);
   const html = readPage(resolved.pageId);
   res.status(resolved.status || 200).set('Cache-Control', 'no-cache').type('html');
-  if (resolved.plain) return res.send(html);
-  res.send(injectHtml(html, await siteData(resolved)));
+  if (resolved.pageId === 'admin') return res.send(html); // custom code never runs in the admin panel
+  const code = await customCode();
+  if (resolved.plain) return res.send(injectCustomCode(html, code));
+  res.send(injectCustomCode(injectHtml(html, await siteData(resolved)), code));
 }));
 
 export default router;

@@ -5,7 +5,7 @@ import { asyncHandler } from '../utils/http.js';
 import { testMail } from '../services/mailer.js';
 
 const SECRET_FIELDS = [['payments', 'razorpayKeySecret'], ['payments', 'razorpayWebhookSecret'], ['email', 'password']];
-const GROUPS = ['general', 'branding', 'seo', 'social', 'payments', 'email', 'checkout'];
+const GROUPS = ['general', 'branding', 'seo', 'social', 'payments', 'email', 'scripts', 'checkout'];
 
 /* Settings for the admin panel: secrets shown masked, never sent back in full. */
 function forAdmin(doc) {

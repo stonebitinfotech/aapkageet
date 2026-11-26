@@ -193,6 +193,38 @@ export function injectHtml(html, data) {
   return out;
 }
 
+/*
+ * Custom code from Admin → Settings → Custom code: added to the end of <head>, right after the
+ * opening <body> tag and just before </body>. Function replacers keep `$` in the code as typed.
+ */
+export async function customCode() {
+  const { scripts } = await getSettings();
+  return { head: scripts?.head || '', bodyStart: scripts?.bodyStart || '', footer: scripts?.footer || '' };
+}
+
+export function injectCustomCode(html, code) {
+  if (!code) return html;
+  let out = html;
+  const { head, bodyStart, footer } = code;
+  if (head?.trim()) {
+    const i = out.indexOf('</head>');
+    if (i !== -1) out = `${out.slice(0, i)}<!-- custom head code -->\n${head}\n${out.slice(i)}`;
+  }
+  if (bodyStart?.trim()) {
+    const from = Math.max(0, out.indexOf('</head>'));
+    const m = /<body\b[^>]*>/i.exec(out.slice(from));
+    if (m) {
+      const end = from + m.index + m[0].length;
+      out = `${out.slice(0, end)}\n<!-- custom body code -->\n${bodyStart}\n${out.slice(end)}`;
+    }
+  }
+  if (footer?.trim()) {
+    const i = out.lastIndexOf('</body>');
+    if (i !== -1) out = `${out.slice(0, i)}<!-- custom footer code -->\n${footer}\n${out.slice(i)}`;
+  }
+  return out;
+}
+
 /* sitemap.xml */
 export async function sitemap() {
   const [products, news] = await Promise.all([

@@ -53,7 +53,7 @@ async function resolve(url) {
     if (res.ok) {
       const r = await res.json();
       if (r.redirect) return { redirect: r.redirect };
-      return { route: byId(r.pageId) || NOT_FOUND, status: r.status || 200, data: r.data };
+      return { route: byId(r.pageId) || NOT_FOUND, status: r.status || 200, data: r.data, code: r.code };
     }
   } catch { /* backend not running: plain static site */ }
   const route = findRoute(url) || NOT_FOUND;
@@ -68,6 +68,36 @@ function inject(html, data) {
     <script>window.__SITE_DATA__=${json}</script>`);
   if (data.meta?.title) out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(data.meta.title)}</title>`);
   if (data.meta?.favicon) out = out.replace('</head>', `<link rel="icon" href="${esc(data.meta.favicon)}"></head>`);
+  return out;
+}
+
+/* Custom code from Admin → Settings → Custom code (same as server/src/services/site.js injectCustomCode). */
+function injectCode(html, code) {
+  if (!code) return html;
+  let out = html;
+  if (code.head?.trim()) {
+    const i = out.indexOf('</head>');
+    if (i !== -1) out = `${out.slice(0, i)}<!-- custom head code -->
+${code.head}
+${out.slice(i)}`;
+  }
+  if (code.bodyStart?.trim()) {
+    const from = Math.max(0, out.indexOf('</head>'));
+    const m = /<body[^>]*>/i.exec(out.slice(from));
+    if (m) {
+      const end = from + m.index + m[0].length;
+      out = `${out.slice(0, end)}
+<!-- custom body code -->
+${code.bodyStart}
+${out.slice(end)}`;
+    }
+  }
+  if (code.footer?.trim()) {
+    const i = out.lastIndexOf('</body>');
+    if (i !== -1) out = `${out.slice(0, i)}<!-- custom footer code -->
+${code.footer}
+${out.slice(i)}`;
+  }
   return out;
 }
 
@@ -123,7 +153,7 @@ function sitePages() {
         if (r.redirect) { res.writeHead(301, { Location: r.redirect }); return res.end(); }
         const entry = `<script type="module" src="/src/pages/${r.route.id}/entry.jsx"></script>`;
         const page = hideInlineModules(pageHtml(r.route, entry));
-        send(res, r.status, inject(page.restore(await server.transformIndexHtml(req.url, page.html)), r.data));
+        send(res, r.status, injectCode(inject(page.restore(await server.transformIndexHtml(req.url, page.html)), r.data), r.code));
       });
     },
 
@@ -133,7 +163,7 @@ function sitePages() {
         if (req.method !== 'GET' || !(req.headers.accept || '').includes('text/html')) return next();
         const r = await resolve(req.url);
         if (r.redirect) { res.writeHead(301, { Location: r.redirect }); return res.end(); }
-        send(res, r.status, inject(fs.readFileSync(path.join(dist, outputFile(r.route)), 'utf8'), r.data));
+        send(res, r.status, injectCode(inject(fs.readFileSync(path.join(dist, outputFile(r.route)), 'utf8'), r.data), r.code));
       });
     },
 

@@ -9,7 +9,7 @@ import { asyncHandler, ApiError } from '../utils/http.js';
 import { sendMail, mailTemplates } from '../services/mailer.js';
 import { createRazorpayOrder, razorpayConfig, verifyPaymentSignature, verifyWebhookSignature } from '../services/payments.js';
 import { env } from '../config/env.js';
-import { resolvePath, siteData } from '../services/site.js';
+import { resolvePath, siteData, customCode } from '../services/site.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clean = (v, max = 5000) => String(v ?? '').trim().slice(0, max);
@@ -236,6 +236,8 @@ export const health = (_req, res) => res.json({ ok: true, env: env.nodeEnv });
 /* Data for one website address (used by the Vite dev server to build pages like production does). */
 export const bootstrap = asyncHandler(async (req, res) => {
   const resolved = await resolvePath(String(req.query.path || '/'), req.query);
-  if (resolved.redirect || resolved.plain) return res.json(resolved);
-  res.json({ ...resolved, product: undefined, article: undefined, newsPage: undefined, data: await siteData(resolved) });
+  if (resolved.redirect || resolved.pageId === 'admin') return res.json(resolved);
+  const code = await customCode();
+  if (resolved.plain) return res.json({ ...resolved, code });
+  res.json({ ...resolved, product: undefined, article: undefined, newsPage: undefined, data: await siteData(resolved), code });
 });

@@ -51,6 +51,12 @@ const settingSchema = new mongoose.Schema(
       fromEmail: String,
       adminNotifyEmail: String,
     },
+    /* Code added to every website page (not the admin panel): analytics, pixels, chat widgets… */
+    scripts: {
+      head: { type: String, default: '' }, // end of <head>
+      bodyStart: { type: String, default: '' }, // right after <body>
+      footer: { type: String, default: '' }, // just before </body>
+    },
     checkout: {
       orderPrefix: { type: String, default: 'AG' },
       nextOrderNumber: { type: Number, default: 1001 },
