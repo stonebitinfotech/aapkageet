@@ -94,7 +94,9 @@ async function placeOrder(body) {
     });
     if (!order.testPayment) await loadRazorpay();
   } catch (error) {
-    return payFailed(error.status && error.status < 500 || error.status === 503 ? error.message : 'Something went wrong while starting your payment. Please try again.');
+    // our server's own reasons (wrong discount code, payments not set up, Razorpay refused) are shown as they are
+    const known = error.status && (error.status < 500 || error.status === 502 || error.status === 503);
+    return payFailed(known && error.message ? error.message : 'Something went wrong while starting your payment. Please try again.');
   }
 
   // Test mode (backend TEST_PAYMENTS=true): fake payment window instead of Razorpay, no money moves.

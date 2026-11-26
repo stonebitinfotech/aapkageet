@@ -53,10 +53,29 @@ function stopPayButtonSpinner() {
   });
 }
 
-/* A new attempt started: hide the old message and the button. */
+let closeWatch = 0;
+let listWatch = null;
+
+/* A new attempt started, or the popup was closed: hide the old message and the button. */
 export function clearPayNotice() {
+  clearInterval(closeWatch);
   document.getElementById(RETRY_ID)?.remove();
-  document.getElementById('es-errors')?.classList.add('sg-pay-hidden');
+  const list = document.getElementById('es-errors');
+  if (!list) return;
+  list.classList.add('sg-pay-hidden');
+  // anything the form app writes there later (a new message) is shown again
+  listWatch?.disconnect();
+  listWatch = new MutationObserver(() => { listWatch.disconnect(); list.classList.remove('sg-pay-hidden'); });
+  listWatch.observe(list, { childList: true, subtree: true, characterData: true });
+}
+
+/* The popup keeps its last message when it is closed: clear it, so reopening starts fresh (no old "Try again"). */
+function clearWhenPopupCloses() {
+  clearInterval(closeWatch);
+  closeWatch = setInterval(() => {
+    const form = document.getElementById('es-form');
+    if (!form || !form.getClientRects().length) clearPayNotice();
+  }, 300);
 }
 
 /* Call when returning a failed answer to the form; `retry` adds the Try again button. */
@@ -72,9 +91,11 @@ export function showPayNotice({ retry = true } = {}) {
       return;
     }
     stopPayButtonSpinner();
+    listWatch?.disconnect();
     list.classList.remove('sg-pay-hidden');
     document.getElementById(RETRY_ID)?.remove();
-    if (!retry) return;
+    if (!retry) return; // "paid but not confirmed" stays until the page is left
+    clearWhenPopupCloses();
     const box = document.createElement('div');
     box.id = RETRY_ID;
     box.innerHTML = '<button type="button">&#x21bb; Try again</button><small>Your answers are saved. If money was already deducted, don’t pay again — WhatsApp us and we’ll sort it out.</small>';
