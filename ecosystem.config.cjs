@@ -11,9 +11,11 @@ module.exports = {
       name: 'aapkageet',
       cwd: './server',
       script: 'src/index.js',
+      interpreter: 'node',
       node_args: '--env-file=.env',
+      // fork mode: the app uses ES modules (cluster mode cannot load them)
+      exec_mode: 'fork',
       env: { NODE_ENV: 'production' },
-      instances: 1,
       max_memory_restart: '400M',
       time: true,
     },
