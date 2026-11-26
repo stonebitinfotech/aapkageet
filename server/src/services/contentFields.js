@@ -17,6 +17,7 @@ const encodeText = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '
 const encodeAttr = (text) => encodeText(text).replace(/"/g, '&quot;');
 
 const SKIP = new Set(['script', 'style', 'noscript', 'svg']);
+const PRICE_ATTRS = ['data-price', 'data-compare-price', 'data-save'];
 const ATTRS = {
   img: [['src', 'image', 'Image'], ['alt', 'text', 'Image description (alt)']],
   a: [['href', 'link', 'Link URL']],
@@ -56,6 +57,8 @@ function walk($, visit) {
         if (child.data.trim()) visit({ kind: 'text', id: `t${++t}`, node: child });
       } else if (child.type === 'tag') {
         if (SKIP.has(child.name)) continue;
+        // prices are filled in from the product (see src/lib/productPrice.js): edited under Home page → Price
+        if (PRICE_ATTRS.some((a) => child.attribs[a] !== undefined)) continue;
         const attrs = (ATTRS[child.name] || []).filter(([attr]) => child.attribs[attr] !== undefined);
         if (attrs.length) {
           const n = (counters[child.name] = (counters[child.name] || 0) + 1);

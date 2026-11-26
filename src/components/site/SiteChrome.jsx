@@ -4,6 +4,7 @@ import { applySectionEdits } from '../../lib/buildSection';
 import { siteData, brandHtml } from '../../lib/siteData';
 import { runPageScripts } from '../../lib/runPageScripts';
 import { cartJson } from '../../storefront/cart';
+import { addWhatsAppButton } from './whatsappButton';
 import './site.css';
 
 const DEFAULT_LOGO = '/assets/images/aapkageet_logo_light-w600.png'; // header is dark: light version
@@ -17,6 +18,7 @@ export default function SiteChrome({ children }) {
   const count = cartJson().item_count;
 
   useEffect(() => { if (footer.current) runPageScripts(section.scripts); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { addWhatsAppButton(); }, []);
 
   return (
     <div className="st">

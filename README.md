@@ -70,12 +70,12 @@ The API is on the same domain (`/api/…`); set `VITE_API_URL` only if it runs e
 
 `items` = `[{ variantId, productId, title, quantity, price }]`, prices in paise (the server always uses its own prices).
 
-The Songaro song page keeps its EasySell order form, which sends orders to EasySell.
+The Aapkageet song page keeps its EasySell order form, which sends orders to EasySell.
 
 ## Domain & name
 
 The site is set up for **https://aapkageet.in** (canonical links, og:url, share images and
-structured data in every page head) and uses the name "aapkageet.in"; Songaro and PSP Ventures
+structured data in every page head) and uses the name "aapkageet.in"; Aapkageet and PSP Ventures
 are unchanged. Logo images are the old ones until new files are added in `public/assets/images/`.
 
 ## Cart & search notes

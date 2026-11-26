@@ -9,6 +9,7 @@ import { EnquiriesList, EnquiryDetail } from './pages/Enquiries';
 import { ProductsList, ProductForm } from './pages/Products';
 import { NewsList, NewsForm } from './pages/News';
 import { PagesList, PageEditor } from './pages/Pages';
+import HomePage from './pages/HomePage';
 import { DiscountsList, DiscountForm } from './pages/Discounts';
 import MediaLibrary from './pages/MediaLibrary';
 import { UsersList, UserForm } from './pages/Users';
@@ -43,6 +44,7 @@ export default function AdminApp() {
               <Route path="products/:id" element={<ProductForm />} />
               <Route path="news" element={<NewsList />} />
               <Route path="news/:id" element={<NewsForm />} />
+              <Route path="home" element={<HomePage />} />
               <Route path="pages" element={<PagesList />} />
               <Route path="pages/:pageId" element={<PageEditor />} />
               <Route path="media" element={<MediaLibrary />} />

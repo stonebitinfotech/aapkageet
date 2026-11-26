@@ -6,7 +6,7 @@ const settingSchema = new mongoose.Schema(
     key: { type: String, default: 'site', unique: true },
     general: {
       siteName: { type: String, default: 'aapkageet.in' },
-      tagline: { type: String, default: 'Personalised songs by Songaro' },
+      tagline: { type: String, default: 'Personalised songs by Aapkageet' },
       supportEmail: { type: String, default: 'support@aapkageet.in' },
       supportPhone: String,
       whatsapp: String,

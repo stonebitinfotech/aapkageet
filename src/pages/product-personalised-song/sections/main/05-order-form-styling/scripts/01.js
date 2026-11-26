@@ -1,4 +1,4 @@
-/* ===== Songaro × EasySell form helper (paste in EasySell → Custom JS) ===== */
+/* ===== Aapkageet × EasySell form helper (paste in EasySell → Custom JS) ===== */
 (function(){
   var WINE='linear-gradient(135deg,#97405f 0%,#6e2c4a 100%)';
   function sec(group,text){

@@ -7,7 +7,7 @@ import { api } from './lib/api';
 const NAV = [
   ['Overview', [['/admin', 'dashboard', 'Dashboard', true]]],
   ['Sales', [['/admin/orders', 'orders', 'Orders'], ['/admin/enquiries', 'enquiries', 'Enquiries', false, 'enquiries'], ['/admin/discounts', 'discounts', 'Discount codes']]],
-  ['Content', [['/admin/products', 'products', 'Products'], ['/admin/news', 'news', 'News'], ['/admin/pages', 'pages', 'Pages'], ['/admin/media', 'media', 'Media library']]],
+  ['Content', [['/admin/home', 'home', 'Home page'], ['/admin/products', 'products', 'Products'], ['/admin/news', 'news', 'News'], ['/admin/pages', 'pages', 'Pages'], ['/admin/media', 'media', 'Media library']]],
   ['System', [['/admin/settings', 'settings', 'Settings', false, null, true], ['/admin/users', 'users', 'Users', false, null, true], ['/admin/activity', 'activity', 'Activity log', false, null, true]]],
 ];
 

@@ -1,6 +1,7 @@
 import { createOrder, verifyPayment } from '../services/api';
 import { clearCart } from './cart';
 import { runTestPayment } from '../services/testPayment';
+import { clearPayNotice, showPayNotice } from './payNotice';
 
 /*
  * The "Create your song" popup form (EasySell) on the product page.
@@ -30,8 +31,10 @@ function loadRazorpay() {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-    script.onload = resolve;
-    script.onerror = () => reject(new Error('Could not load the payment window. Please check your internet and try again.'));
+    const fail = () => reject(Object.assign(new Error('Could not open the payment window. Please check your internet connection and try again.'), { status: 400 }));
+    const timer = setTimeout(fail, 20000);
+    script.onload = () => { clearTimeout(timer); resolve(); };
+    script.onerror = () => { clearTimeout(timer); script.remove(); fail(); };
     document.head.appendChild(script);
   });
 }
@@ -47,8 +50,12 @@ const valueOf = (v) => {
 };
 
 const failed = (message) => json({ success: false, errors: [{ message }] });
+/* a failed payment attempt: the message as a card under the pay button, with a Try again button */
+const payFailed = (message, retry = true) => { showPayNotice({ retry }); return failed(message); };
+const NOT_COMPLETED = 'Payment not completed.';
 
 async function placeOrder(body) {
+  clearPayNotice(); // a new attempt: hide the last failure message
   let request;
   try { request = JSON.parse(typeof body === 'string' ? body : await new Response(body).text()); } catch { return failed('Something went wrong. Please try again.'); }
 
@@ -87,7 +94,7 @@ async function placeOrder(body) {
     });
     if (!order.testPayment) await loadRazorpay();
   } catch (error) {
-    return failed(error.status && error.status < 500 || error.status === 503 ? error.message : 'Something went wrong while starting your payment. Please try again.');
+    return payFailed(error.status && error.status < 500 || error.status === 503 ? error.message : 'Something went wrong while starting your payment. Please try again.');
   }
 
   // Test mode (backend TEST_PAYMENTS=true): fake payment window instead of Razorpay, no money moves.
@@ -98,7 +105,7 @@ async function placeOrder(body) {
       window.location.href = result.redirectUrl || '/';
       return new Promise(() => {}); // keep the form busy while the thank-you page loads
     }
-    return failed(result.status === 'failed' ? result.message : 'Payment was not completed. You can try again.');
+    return payFailed(result.status === 'failed' ? result.message : NOT_COMPLETED);
   }
 
   // The form keeps its "loading" state until this answer comes back: closing the payment window re-enables it.
@@ -117,12 +124,16 @@ async function placeOrder(body) {
           clearCart();
           window.location.href = result.redirectUrl || '/';
         } catch {
-          resolve(failed(`We received your payment but could not confirm it automatically. Please contact us with order ${order.number}.`));
+          resolve(payFailed(`We received your payment but could not confirm it automatically. Please WhatsApp us with order ${order.number} — please don't pay again.`, false));
         }
       },
-      modal: { ondismiss: () => resolve(failed('Payment was not completed. You can try again.')) },
+      modal: { ondismiss: () => resolve(payFailed(NOT_COMPLETED)) },
     });
     razorpay.on('payment.failed', () => {}); // Razorpay shows the reason and lets the customer retry
-    razorpay.open();
+    try {
+      razorpay.open();
+    } catch {
+      resolve(payFailed('Could not open the payment window. Please try again.'));
+    }
   });
 }

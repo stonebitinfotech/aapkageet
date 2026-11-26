@@ -3,9 +3,10 @@ import { logActivity } from '../models/Activity.js';
 import { asyncHandler, ApiError, pick } from '../utils/http.js';
 import { extractFields, applyFields } from '../services/contentFields.js';
 import { extractScriptMedia, applyScriptMedia } from '../services/scriptMedia.js';
+import { extractScriptText, applyScriptText } from '../services/scriptText.js';
 
-/* Fields shown in the admin: texts/images/links in the HTML + images/media the section's script uses */
-const sectionFields = (s) => [...extractFields(s.markup), ...extractScriptMedia(s.scripts)];
+/* Fields shown in the admin: texts/images/links in the HTML + images/media and visible texts the section's script uses */
+const sectionFields = (s) => [...extractFields(s.markup), ...extractScriptText(s.scripts), ...extractScriptMedia(s.scripts)];
 const isChanged = (s) => Boolean(s.edited) || s.markup !== s.originalMarkup;
 const sectionView = (s) => ({ key: s.key, name: s.name, shared: s.shared, visible: s.visible, updatedAt: s.updatedAt, changed: isChanged(s), fields: sectionFields(s) });
 
@@ -70,10 +71,16 @@ async function updateSection(req, res, change) {
 export const updateSectionFields = asyncHandler(async (req, res) =>
   updateSection(req, res, (s) => {
     const values = req.body.fields || {};
-    const htmlValues = Object.fromEntries(Object.entries(values).filter(([id]) => !id.startsWith('js')));
-    const scriptValues = Object.fromEntries(Object.entries(values).filter(([id]) => id.startsWith('js')));
+    const group = (prefix) => Object.fromEntries(Object.entries(values).filter(([id]) => id.startsWith(prefix)));
+    const htmlValues = Object.fromEntries(Object.entries(values).filter(([id]) => !id.startsWith('js') && !id.startsWith('jt')));
+    const mediaValues = group('js');
+    const textValues = group('jt');
     s.markup = applyFields(s.markup, htmlValues);
-    if (Object.keys(scriptValues).length) { s.scripts = applyScriptMedia(s.scripts, scriptValues); s.edited = true; }
+    if (Object.keys(mediaValues).length) { s.scripts = applyScriptMedia(s.scripts, mediaValues); s.edited = true; }
+    if (Object.keys(textValues).length) {
+      try { s.scripts = applyScriptText(s.scripts, textValues); } catch (e) { throw new ApiError(e.status || 400, e.message); }
+      s.edited = true;
+    }
   }));
 
 /* Code (advanced) for one section. */

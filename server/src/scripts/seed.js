@@ -225,23 +225,25 @@ const BRANDING = {
   'branding.favicon': '/assets/images/aapkageet_favicon-32.png',
   'seo.ogImage': '/assets/images/aapkageet_og-w1200-h628.png',
 };
-const OLD_BUILT_IN_LOGO = /\/assets\/images\/(logo_HEADER_light_for_dark_2|so_checkout_strip|songaro_logo)/;
+const OLD_BUILT_IN_LOGO = /\/assets\/images\/(logo_HEADER_light_for_dark_2|so_checkout_strip|Aapkageet_logo)/;
 
 async function seedSettings() {
   const s = await getSettings();
   const created = !s.branding.logo;
   if (created) {
-    s.social.instagram = 'https://www.instagram.com/songaro.music/';
-    s.social.youtube = 'https://www.youtube.com/@Songaromusic';
+    s.social.instagram = 'https://www.instagram.com/Aapkageet.music/';
+    s.social.youtube = 'https://www.youtube.com/@Aapkageetmusic';
   }
   const updated = [];
+  // number behind the floating WhatsApp button (with country code); an existing number is kept
+  if (!s.general.whatsapp) { s.general.whatsapp = '918829924700'; updated.push('general.whatsapp'); }
   for (const [field, value] of Object.entries(BRANDING)) {
     const current = s.get(field);
     if (!current || OLD_BUILT_IN_LOGO.test(current)) { s.set(field, value); updated.push(field); }
   }
   if (created || updated.length) {
     await s.save();
-    console.log(created ? 'settings created' : `logo settings updated: ${updated.join(', ')}`);
+    console.log(created ? 'settings created' : `settings updated: ${updated.join(', ')}`);
   }
 }
 
