@@ -45,6 +45,12 @@ export async function testMail(to) {
   }
 }
 
+/* answers from the product page form, as a small table */
+const detailsHtml = (o, title) => (o.details?.length
+  ? `<h3>${title}</h3><table cellpadding="6" style="border-collapse:collapse">${o.details
+    .map((d) => `<tr><td style="color:#6b5a62;vertical-align:top">${escape(d.label)}</td><td><b>${escape(d.value).replace(/\n/g, '<br>')}</b></td></tr>`).join('')}</table>`
+  : '');
+
 export const mailTemplates = {
   enquiry: (e) => ({
     subject: `New enquiry from ${e.name || e.email}`,
@@ -53,11 +59,11 @@ export const mailTemplates = {
   orderPaidCustomer: (o, siteName) => ({
     subject: `Order ${o.number} confirmed – ${siteName}`,
     html: `<h2>Thank you for your order!</h2><p>Order <b>${escape(o.number)}</b> is paid and being prepared.</p><ul>${o.items
-      .map((i) => `<li>${escape(i.title)} × ${i.quantity}</li>`).join('')}</ul><p><b>Total: ₹${(o.total / 100).toFixed(2)}</b></p>`,
+      .map((i) => `<li>${escape(i.title)} × ${i.quantity}</li>`).join('')}</ul><p><b>Total: ₹${(o.total / 100).toFixed(2)}</b></p>${detailsHtml(o, 'Your song details')}`,
   }),
   orderPaidAdmin: (o) => ({
     subject: `New paid order ${o.number} – ₹${(o.total / 100).toFixed(2)}`,
-    html: `<h2>New order ${escape(o.number)}</h2><p>${escape(o.email)}</p><ul>${o.items
-      .map((i) => `<li>${escape(i.title)} × ${i.quantity}</li>`).join('')}</ul>`,
+    html: `<h2>New order ${escape(o.number)}</h2><p>${escape(o.email)}${o.phone ? ` · ${escape(o.phone)}` : ''}</p><ul>${o.items
+      .map((i) => `<li>${escape(i.title)} × ${i.quantity}</li>`).join('')}</ul>${detailsHtml(o, 'Form answers')}`,
   }),
 };

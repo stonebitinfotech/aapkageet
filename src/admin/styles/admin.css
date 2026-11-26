@@ -292,3 +292,12 @@ textarea.ad-input { min-height: 96px; resize: vertical; }
   .ad-search { max-width: none; }
   .ad-foot { justify-content: center; }
 }
+
+/* order form answers (product page "Create your song" form) */
+.ad-details { margin: 0; display: grid; gap: 0; }
+.ad-details > div { display: grid; grid-template-columns: minmax(140px, 38%) 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ad-details > div:last-child { border-bottom: 0; }
+.ad-details dt { color: var(--mute); font-size: 13px; }
+.ad-details dd { margin: 0; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ad-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--pink-soft); color: var(--wine); font-size: 12px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 560px) { .ad-details > div { grid-template-columns: 1fr; gap: 2px; } }

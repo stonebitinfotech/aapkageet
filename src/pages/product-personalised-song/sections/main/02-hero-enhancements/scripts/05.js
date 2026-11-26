@@ -1,5 +1,5 @@
 (function(){ // live social proof from REAL paid orders; if the feed is missing or fails, nothing is shown
-  var FEED = window.SG_FEED || 'https://script.google.com/macros/s/AKfycbyHqmtfSohTBBjnUZ_sz5-UhQMLvJnOJFoy55kEZzOrVhssTA_U8G3RobrqVXtzVQ8kBw/exec'; // 'SO Live Orders' Apps Script (foodiecrown3@gmail.com)
+  var FEED = window.SG_FEED || '/api/site/live-orders'; // recent paid orders from this site's own database
   if(!FEED) return;
   var REL = { 'someone special':'someone special', 'best friend':'best friend', 'fianc':'fianc\u00e9(e)' };
   function rel(r){ r = (r || '').toLowerCase(); for(var k in REL) if(r.indexOf(k) === 0) return REL[k]; return r || 'a loved one'; }

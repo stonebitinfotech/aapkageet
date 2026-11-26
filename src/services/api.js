@@ -41,8 +41,8 @@ export const sendContactMessage = ({ name, email, phone, message }) =>
 export const applyDiscountCode = (code, items) => post('/api/checkout/discount', { code, items });
 
 /* Checkout: create the order + Razorpay order, returns what Razorpay Checkout needs. */
-export const createOrder = ({ email, billingAddress, items, discountCode }) =>
-  post('/api/checkout/order', { email, billingAddress, items, discountCode });
+export const createOrder = ({ email, phone, billingAddress, items, discountCode, details, source }) =>
+  post('/api/checkout/order', { email, phone, billingAddress, items, discountCode, details, source });
 
 /* Checkout: confirm the Razorpay payment on the backend (signature check). */
 export const verifyPayment = (payment) => post('/api/checkout/verify', payment);

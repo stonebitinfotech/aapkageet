@@ -151,7 +151,7 @@
   var LIVE_N = 0;
   function liveFetch(){
     if(phase !== 'bd') return;
-    var url = window.SG_FEED || 'https://script.google.com/macros/s/AKfycbyHqmtfSohTBBjnUZ_sz5-UhQMLvJnOJFoy55kEZzOrVhssTA_U8G3RobrqVXtzVQ8kBw/exec';
+    var url = window.SG_FEED || '/api/site/live-orders';
     fetch(url).then(function(r){ return r.json(); }).then(function(d){
       if(!d || !d.ok || !d.recent) return; var now = Date.now();
       LIVE_N = d.recent.filter(function(x){ return now - x.t < 3600000 && now - x.t >= 0; }).length; liveShow();

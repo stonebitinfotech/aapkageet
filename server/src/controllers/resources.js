@@ -42,9 +42,9 @@ export const news = crud(News, {
 export const orders = crud(Order, {
   entity: 'order',
   fields: ['status', 'notes'],
-  search: ['number', 'email', 'phone', 'billingAddress.firstName', 'billingAddress.lastName', 'payment.razorpayPaymentId'],
+  search: ['number', 'email', 'phone', 'billingAddress.firstName', 'billingAddress.lastName', 'payment.razorpayPaymentId', 'details.value'],
   sortable: ['number', 'total', 'status', 'createdAt'],
-  filters: ['status'],
+  filters: ['status', 'source'],
   label: (o) => o.number,
 });
 

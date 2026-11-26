@@ -1,5 +1,6 @@
 import { handleRequest } from './server';
 import { enhanceForms } from './forms';
+import { isFormAppUrl, handleFormAppRequest } from './songForm';
 
 /*
  * The storefront replaces the Shopify server for this site: the theme scripts keep calling
@@ -23,6 +24,8 @@ function sameOrigin(input) {
 function installFetch() {
   const networkFetch = window.fetch.bind(window);
   window.fetch = async (input, init = {}) => {
+    const target = new URL(typeof input === 'string' || input instanceof URL ? input : input.url, location.href);
+    if (isFormAppUrl(target)) return handleFormAppRequest(target, init); // product page song form → our order + Razorpay
     const url = sameOrigin(input);
     if (!url) return networkFetch(input, init);
     const request = input instanceof Request ? input : null;

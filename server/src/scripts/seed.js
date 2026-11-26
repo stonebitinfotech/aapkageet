@@ -85,10 +85,32 @@ function sectionsOf(pageId) {
   return out.map((s, i) => ({ ...s, order: i }));
 }
 
+/*
+ * Existing pages: refresh each section's original scripts/styles from the site files (after a code update),
+ * so "reset to original" uses the new code. Sections changed in the admin keep their current code.
+ */
+async function syncCode(page) {
+  const files = new Map(sectionsOf(page.pageId).map((s) => [s.key, s]));
+  let changed = 0;
+  for (const section of page.sections) {
+    const file = files.get(section.key);
+    if (!file) continue;
+    const key = (list, f) => JSON.stringify((list || []).map((x) => [x.file, x[f]]));
+    const same = key(section.originalScripts, 'js') === key(file.scripts, 'js') && key(section.originalStyles, 'css') === key(file.styles, 'css');
+    if (same) continue;
+    section.originalScripts = file.scripts;
+    section.originalStyles = file.styles;
+    if (!section.edited) { section.scripts = file.scripts; section.styles = file.styles; }
+    changed++;
+  }
+  if (changed) { await page.save(); console.log('updated code of', changed, 'section(s) on', page.path); }
+}
+
 async function seedPages() {
   const routes = JSON.parse(read(SRC, 'routes.json')).filter((r) => r.id !== 'checkout');
   for (const route of routes) {
-    if (!force && (await Page.exists({ pageId: route.id }))) continue;
+    const existing = !force && (await Page.findOne({ pageId: route.id }));
+    if (existing) { await syncCode(existing); continue; }
     const head = read(SRC, 'pages', route.id, 'head.html');
     const title = head.match(/<title>([\s\S]*?)<\/title>/)?.[1];
     const description = head.match(/<meta name="description" content="([^"]*)"/)?.[1];

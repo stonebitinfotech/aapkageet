@@ -59,6 +59,14 @@ async function nextOrderNumber() {
   return `${s?.checkout?.orderPrefix || 'AG'}${s?.checkout?.nextOrderNumber || 1001}`;
 }
 
+/* Form answers sent with an order: [{ label, value }], kept short and plain. */
+function cleanDetails(details) {
+  if (!Array.isArray(details)) return [];
+  return details.slice(0, 40)
+    .map((d) => ({ label: clean(d?.label, 200), value: clean(d?.value, 3000) }))
+    .filter((d) => d.label && d.value);
+}
+
 export const createOrder = asyncHandler(async (req, res) => {
   const email = clean(req.body.email, 200).toLowerCase();
   if (!EMAIL.test(email)) throw new ApiError(400, 'Enter a valid email', { email: 'Enter a valid email' });
@@ -81,6 +89,8 @@ export const createOrder = asyncHandler(async (req, res) => {
     discountCode: disc.discount?.code,
     discountAmount: disc.amount || 0,
     total,
+    details: cleanDetails(req.body.details),
+    source: req.body.source === 'song-form' ? 'song-form' : 'checkout',
   });
 
   let rzp, keyId;
@@ -175,6 +185,30 @@ export const newsBySlug = asyncHandler(async (req, res) => {
   const post = await News.findOne({ $or: [{ slug }, { oldSlugs: slug }], status: 'published' }).lean();
   if (!post) throw new ApiError(404, 'Article not found');
   res.json({ ...post, redirect: post.slug !== slug ? `/blogs/news/${post.slug}` : undefined });
+});
+
+/*
+ * "Someone just ordered" popups on the song page: recent PAID song-form orders, first name only
+ * (+ who the song is for and the occasion). Same shape the page script expects.
+ */
+let liveCache = { at: 0, data: null };
+export const liveOrders = asyncHandler(async (_req, res) => {
+  if (!liveCache.data || Date.now() - liveCache.at > 60000) {
+    const since = new Date(Date.now() - 3 * 3600000);
+    const orders = await Order.find({ source: 'song-form', status: { $in: ['paid', 'processing', 'delivered'] }, 'payment.paidAt': { $gte: since } })
+      .sort({ 'payment.paidAt': -1 }).limit(30).select('billingAddress.firstName billingAddress.city details payment.paidAt').lean();
+    // form answer without emoji ("My Girlfriend ❤️" → "My Girlfriend"); the page adds its own icons
+    const answer = (o, start) => (o.details?.find((d) => d.label.toLowerCase().startsWith(start))?.value || '').replace(/[^\p{L}\p{N}\s()'/&.-]/gu, '').trim();
+    const recent = orders.map((o) => ({
+      n: (o.billingAddress?.firstName || 'Someone').split(' ')[0].slice(0, 20),
+      p: o.billingAddress?.city || '',
+      r: answer(o, "who's this").replace(/^my\s+/i, ''),
+      o: answer(o, "what's the occasion"),
+      t: new Date(o.payment.paidAt).getTime(),
+    }));
+    liveCache = { at: Date.now(), data: { ok: true, recent } };
+  }
+  res.set('Cache-Control', 'public, max-age=60').json(liveCache.data);
 });
 
 export const health = (_req, res) => res.json({ ok: true, env: env.nodeEnv });

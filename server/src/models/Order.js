@@ -25,6 +25,8 @@ const orderSchema = new mongoose.Schema(
       method: String,
       paidAt: Date,
     },
+    // answers from the product page form ("Create your song": who it's for, name, occasion, story…)
+    details: [{ _id: false, label: String, value: String }],
     notes: String,
     source: { type: String, default: 'checkout' },
   },

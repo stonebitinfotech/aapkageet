@@ -7,6 +7,7 @@ import { publicSettings } from '../controllers/settingsController.js';
 const router = Router();
 
 router.get('/health', pub.health);
+router.get('/site/live-orders', pub.liveOrders);
 router.post('/contact', formLimiter, pub.contact);
 router.post('/checkout/discount', formLimiter, pub.checkDiscount);
 router.post('/checkout/order', formLimiter, pub.createOrder);
