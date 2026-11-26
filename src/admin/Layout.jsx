@@ -33,6 +33,17 @@ export default function Layout() {
         <div className="ad-brand">
           <span className="dot">ag</span>
           <b>aapkageet.in</b>
+          {/* desktop: collapse / expand the menu · phone: close the menu */}
+          <button
+            type="button"
+            className="ad-collapse"
+            onClick={() => (window.matchMedia('(max-width: 860px)').matches ? setOpen(false) : setMini((m) => !m))}
+            aria-label={mini ? 'Expand menu' : 'Collapse menu'}
+            title={mini ? 'Expand menu' : 'Collapse menu'}
+          >
+            <Icon name="chevron" className="i-chevron" />
+            <Icon name="close" className="i-close" />
+          </button>
         </div>
         <nav className="ad-nav">
           {NAV.map(([group, items]) => (
@@ -48,12 +59,6 @@ export default function Layout() {
             </div>
           ))}
         </nav>
-        <div className="ad-side-foot">
-          <button type="button" className="ad-collapse" onClick={() => setMini((m) => !m)} aria-label={mini ? 'Expand menu' : 'Collapse menu'}>
-            <Icon name="chevron" />
-            <span className="ad-label">Collapse menu</span>
-          </button>
-        </div>
       </aside>
       <div className="ad-backdrop" onClick={() => setOpen(false)} />
 

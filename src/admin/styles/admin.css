@@ -54,20 +54,24 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; letter-spacing: -0.01em; }
 .ad-nav a.active { background: rgba(255, 210, 63, 0.14); color: var(--gold); }
 .ad-nav a.active::before { content: ''; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--gold); }
 .ad-nav .count { margin-left: auto; min-width: 20px; padding: 0 6px; border-radius: 10px; background: var(--gold); color: var(--wine-deep); font-size: 11px; font-weight: 700; text-align: center; }
-.ad-side-foot { padding: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-.ad-collapse { width: 100%; display: flex; align-items: center; gap: 12px; padding: 9px 12px; border: 0; border-radius: 10px; background: none; color: rgba(246, 227, 236, 0.7); cursor: pointer; white-space: nowrap; }
-.ad-collapse:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
-.ad-collapse svg { flex: 0 0 20px; transition: transform 0.2s; }
-.is-mini .ad-collapse svg { transform: rotate(180deg); }
-.is-mini .ad-nav-group, .is-mini .ad-label, .is-mini .ad-brand b, .is-mini .ad-nav .count { display: none; }
-.is-mini .ad-nav a, .is-mini .ad-collapse { justify-content: center; padding: 10px; }
+/* collapse button: top of the menu, next to the logo (icon only) */
+.ad-collapse { margin-left: auto; flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 9px; background: rgba(255, 255, 255, 0.06); color: rgba(246, 227, 236, 0.75); cursor: pointer; }
+.ad-collapse:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.ad-collapse svg { width: 18px; height: 18px; transition: transform 0.2s; }
+.ad-collapse .i-close { display: none; }
+.is-mini .ad-collapse .i-chevron { transform: rotate(180deg); }
+.is-mini .ad-brand { justify-content: center; padding-left: 0; padding-right: 0; }
+.is-mini .ad-brand .dot { display: none; }
+.is-mini .ad-collapse { margin-left: 0; }
+.is-mini .ad-nav-group, .is-mini .ad-side .ad-label, .is-mini .ad-brand b, .is-mini .ad-nav .count { display: none; }
+.is-mini .ad-nav a { justify-content: center; padding: 10px; }
 
 .ad-main { min-width: 0; display: flex; flex-direction: column; }
 .ad-top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 28px; background: rgba(250, 246, 248, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .ad-top .ad-burger { display: none; }
 .ad-top-title { font-weight: 700; font-size: 16px; }
 .ad-top-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-.ad-content { padding: 26px 28px 48px; max-width: 1400px; width: 100%; }
+.ad-content { padding: 26px 28px 48px; max-width: 1400px; width: 100%; margin: 0 auto; }
 .ad-backdrop { display: none; }
 
 .ad-user { position: relative; }
@@ -87,6 +91,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; letter-spacing: -0.01em; }
 .ad-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
 .ad-card-head h2 { font-size: 15px; font-weight: 700; }
 .ad-grid { display: grid; gap: 18px; }
+.ad-grid > *, .ad-stack > *, .ad-fields > *, .ad-form > *, .ad-row > * { min-width: 0; }
 .ad-grid-2 { grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); }
 .ad-grid-half { grid-template-columns: 1fr 1fr; }
 .ad-stack { display: grid; gap: 18px; align-content: start; }
@@ -265,9 +270,13 @@ textarea.ad-input { min-height: 96px; resize: vertical; }
   .ad-side { position: fixed; left: 0; top: 0; bottom: 0; width: 272px; transform: translateX(-100%); transition: transform 0.25s; }
   .ad-shell.is-open .ad-side { transform: none; box-shadow: 0 0 60px rgba(0, 0, 0, 0.35); }
   .ad-shell.is-open .ad-backdrop { display: block; position: fixed; inset: 0; z-index: 35; background: rgba(28, 18, 24, 0.45); }
-  .is-mini .ad-nav-group, .is-mini .ad-label, .is-mini .ad-brand b, .is-mini .ad-nav .count { display: revert; }
+  .is-mini .ad-nav-group, .is-mini .ad-side .ad-label, .is-mini .ad-brand b, .is-mini .ad-nav .count { display: revert; }
   .is-mini .ad-nav a { justify-content: flex-start; padding: 9px 12px; }
-  .ad-collapse { display: none; }
+  .ad-collapse .i-chevron { display: none; }
+  .ad-collapse .i-close { display: block; }
+  .is-mini .ad-brand { justify-content: flex-start; padding: 18px 18px 14px; }
+  .is-mini .ad-brand .dot { display: grid; }
+  .is-mini .ad-collapse { margin-left: auto; }
   .ad-top { padding: 0 16px; }
   .ad-top .ad-burger { display: inline-flex; }
   .ad-content { padding: 18px 16px 40px; }

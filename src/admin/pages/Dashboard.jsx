@@ -16,7 +16,8 @@ function RevenueChart({ daily, days }) {
       return { key, label: d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }), revenue: map.get(key)?.revenue || 0, orders: map.get(key)?.orders || 0 };
     });
   }, [daily, days]);
-  const max = Math.max(1, ...series.map((s) => s.revenue));
+  // no sales yet → a ₹0–₹1,000 scale instead of ₹0.01 steps
+  const max = Math.max(100000, ...series.map((s) => s.revenue));
   const step = Math.pow(10, Math.floor(Math.log10(max)));
   const top = Math.ceil(max / step) * step;
   const W = 720, H = 220, L = 52, B = 22, slot = (W - L) / series.length, bar = Math.max(2, Math.min(18, slot - 2));

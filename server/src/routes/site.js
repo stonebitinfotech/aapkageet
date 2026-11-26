@@ -22,9 +22,15 @@ function fileFor(pageId) {
   return route.path === '/' ? 'index.html' : `${route.path.slice(1)}/index.html`;
 }
 
+/* Built pages are kept in memory and re-read when the file changes (after `npm run build`, no restart needed). */
 function readPage(pageId) {
-  if (!env.isProduction || !cache.has(pageId)) cache.set(pageId, fs.readFileSync(path.join(env.siteDist, fileFor(pageId)), 'utf8'));
-  return cache.get(pageId);
+  const file = path.join(env.siteDist, fileFor(pageId));
+  const mtime = fs.statSync(file).mtimeMs;
+  const hit = cache.get(pageId);
+  if (hit && hit.mtime === mtime) return hit.html;
+  const html = fs.readFileSync(file, 'utf8');
+  cache.set(pageId, { html, mtime });
+  return html;
 }
 
 router.get('/robots.txt', asyncHandler(async (_req, res) => {
