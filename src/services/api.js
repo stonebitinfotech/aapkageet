@@ -33,10 +33,6 @@ async function post(path, data) {
   return body;
 }
 
-/* Contact page form → saved as an enquiry in the admin panel + emailed. */
-export const sendContactMessage = ({ name, email, phone, message }) =>
-  post('/api/contact', { name, email, phone, message, source: 'contact', page: window.location.pathname });
-
 /* Checkout: check a discount code. */
 export const applyDiscountCode = (code, items) => post('/api/checkout/discount', { code, items });
 
@@ -46,3 +42,6 @@ export const createOrder = ({ email, phone, billingAddress, items, discountCode,
 
 /* Checkout: confirm the Razorpay payment on the backend (signature check). */
 export const verifyPayment = (payment) => post('/api/checkout/verify', payment);
+
+/* Test mode only (backend TEST_PAYMENTS=true): the fake payment window's answer, outcome 'success' | 'fail'. */
+export const testPay = (orderId, outcome) => post('/api/checkout/test-pay', { orderId, outcome });

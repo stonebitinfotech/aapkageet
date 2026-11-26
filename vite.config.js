@@ -79,6 +79,19 @@ function pageHtml(route, entryTag, extraHead = '') {
     .replace('<!--page-scripts-->', read(`${dir}/scripts.html`).replace('<!--entry-->', entryTag));
 }
 
+/*
+ * Inline <script type="module"> blocks in the page heads are plain browser code that imports
+ * theme files from /public (e.g. /assets/js/standard-events.js). The build copies them as-is,
+ * but in dev Vite would treat them as source and refuse those imports, so we hide them from
+ * transformIndexHtml and put them back afterwards.
+ */
+function hideInlineModules(html) {
+  const saved = [];
+  const hidden = html.replace(/<script type="module">[\s\S]*?<\/script>/g,
+    (block) => `<!--inline-module-${saved.push(block) - 1}-->`);
+  return { html: hidden, restore: (out) => out.replace(/<!--inline-module-(\d+)-->/g, (_, i) => saved[i]) };
+}
+
 const outputFile = (route) => route.file || (route.id === 'not-found' ? '404.html'
   : route.path === '/' ? 'index.html' : `${route.path.slice(1)}/index.html`);
 
@@ -109,7 +122,8 @@ function sitePages() {
         const r = await resolve(req.url);
         if (r.redirect) { res.writeHead(301, { Location: r.redirect }); return res.end(); }
         const entry = `<script type="module" src="/src/pages/${r.route.id}/entry.jsx"></script>`;
-        send(res, r.status, inject(await server.transformIndexHtml(req.url, pageHtml(r.route, entry)), r.data));
+        const page = hideInlineModules(pageHtml(r.route, entry));
+        send(res, r.status, inject(page.restore(await server.transformIndexHtml(req.url, page.html)), r.data));
       });
     },
 

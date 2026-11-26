@@ -109,7 +109,7 @@ export async function handleRequest(method, url, body) {
   }
 
   /* ---------------- filters & sorting (Section Rendering API) ---------------- */
-  if (sectionId && (path === '/search' || path.startsWith('/collections/'))) {
+  if (sectionId && path === '/search') {
     const { renderListingSection } = await import('./render/listing');
     const out = await renderListingSection(path, url.searchParams);
     if (out != null) return html(out);

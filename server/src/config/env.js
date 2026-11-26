@@ -23,4 +23,11 @@ export const env = {
   uploadDir: path.join(root, 'uploads'),
   siteDist: path.resolve(root, process.env.SITE_DIST || '../dist'),
   projectRoot: path.resolve(root, '..'),
+  // TEST_PAYMENTS=true: a fake payment window instead of Razorpay, for trying the order flow without money.
+  // Never active in production, whatever .env says.
+  testPayments: process.env.TEST_PAYMENTS === 'true' && process.env.NODE_ENV !== 'production',
 };
+
+if (process.env.TEST_PAYMENTS === 'true' && process.env.NODE_ENV === 'production') {
+  console.warn('TEST_PAYMENTS is ignored because NODE_ENV=production: real Razorpay payments are used.');
+}

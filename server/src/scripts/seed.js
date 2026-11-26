@@ -56,7 +56,7 @@ const TYPES = { home: 'home', cart: 'cart', search: 'search', 'not-found': 'syst
 
 function pageInfo(route) {
   if (route.id.startsWith('product-')) {
-    const handle = route.path.replace('/products/', '');
+    const handle = route.product || route.path.replace('/products/', '');
     const p = catalog.find((c) => c.handle === handle);
     return { title: p ? p.title : prettify(route.id), type: 'product' };
   }
@@ -96,11 +96,13 @@ async function syncCode(page) {
     const file = files.get(section.key);
     if (!file) continue;
     const key = (list, f) => JSON.stringify((list || []).map((x) => [x.file, x[f]]));
-    const same = key(section.originalScripts, 'js') === key(file.scripts, 'js') && key(section.originalStyles, 'css') === key(file.styles, 'css');
+    const same = section.originalMarkup === file.markup
+      && key(section.originalScripts, 'js') === key(file.scripts, 'js') && key(section.originalStyles, 'css') === key(file.styles, 'css');
     if (same) continue;
+    section.originalMarkup = file.markup;
     section.originalScripts = file.scripts;
     section.originalStyles = file.styles;
-    if (!section.edited) { section.scripts = file.scripts; section.styles = file.styles; }
+    if (!section.edited) { section.markup = file.markup; section.scripts = file.scripts; section.styles = file.styles; }
     changed++;
   }
   if (changed) { await page.save(); console.log('updated code of', changed, 'section(s) on', page.path); }
@@ -110,7 +112,15 @@ async function seedPages() {
   const routes = JSON.parse(read(SRC, 'routes.json')).filter((r) => r.id !== 'checkout');
   for (const route of routes) {
     const existing = !force && (await Page.findOne({ pageId: route.id }));
-    if (existing) { await syncCode(existing); continue; }
+    if (existing) {
+      if (existing.path !== route.path) {
+        console.log('page address changed:', existing.path, '→', route.path);
+        existing.path = route.path;
+        await existing.save();
+      }
+      await syncCode(existing);
+      continue;
+    }
     const head = read(SRC, 'pages', route.id, 'head.html');
     const title = head.match(/<title>([\s\S]*?)<\/title>/)?.[1];
     const description = head.match(/<meta name="description" content="([^"]*)"/)?.[1];
@@ -126,7 +136,7 @@ async function seedPages() {
 async function seedProducts() {
   for (const p of catalog) {
     if (!force && (await Product.exists({ legacyId: String(p.id) }))) continue;
-    const route = JSON.parse(read(SRC, 'routes.json')).find((r) => r.path === `/products/${p.handle}`);
+    const route = JSON.parse(read(SRC, 'routes.json')).find((r) => r.path === `/products/${p.handle}` || r.product === p.handle);
     await Product.findOneAndUpdate(
       { legacyId: String(p.id) },
       {
@@ -152,16 +162,86 @@ async function seedProducts() {
   }
 }
 
+/* Product addresses that were changed after launch: old slug → new slug.
+ * The old address stays in oldSlugs, so old links and search results 301-redirect to the new one. */
+const RENAMED = {
+  'personalised-song-aapki-kahani-aapka-geet-❤️': 'personalised-song-aapki-kahani-aapka-geet',
+};
+
+async function renameSlugs() {
+  for (const [from, to] of Object.entries(RENAMED)) {
+    const product = await Product.findOne({ slug: from });
+    if (product) {
+      product.slug = to;
+      product.oldSlugs = [...new Set([...(product.oldSlugs || []), from])];
+      await product.save();
+      console.log('product address renamed:', from, '→', to);
+    }
+    const page = await Page.findOneAndUpdate({ path: `/products/${from}` }, { path: `/products/${to}` });
+    if (page) console.log('page address renamed:', `/products/${from}`, '→', `/products/${to}`);
+  }
+}
+
+/* Pages taken off the site (their addresses redirect to the home page). */
+const REMOVED_PAGES = ['home', 'collections-all', 'collections', 'collections-frontpage', 'page-contact'];
+
+/* Products taken off the site (by original id). They are archived, not deleted, so old orders keep their product. */
+const REMOVED_PRODUCTS = ['8113295556708', '8113297686628', '8113297752164', '8113297817700', '8285657923684'];
+
+async function removePages() {
+  const routeIds = new Set(JSON.parse(read(SRC, 'routes.json')).map((r) => r.id));
+  const gone = [...REMOVED_PAGES, ...(await Page.distinct('pageId', { pageId: /^product-/ })).filter((id) => !routeIds.has(id))];
+  const { deletedCount } = await Page.deleteMany({ pageId: { $in: gone } });
+  if (deletedCount) console.log('removed', deletedCount, 'page(s)');
+  const { modifiedCount } = await Product.updateMany({ legacyId: { $in: REMOVED_PRODUCTS }, status: { $ne: 'archived' } }, { status: 'archived', pageId: null });
+  if (modifiedCount) console.log('archived', modifiedCount, 'product(s)');
+}
+
+/* Price changes made in the site files (paise). Only applied while the product still has the old price,
+ * so a price set later in the admin panel is never overwritten. */
+const PRICE_CHANGES = [{ legacyId: '8567424680036', pageId: 'product-personalised-song', from: 59900, to: 29900 }];
+
+async function updatePrices() {
+  for (const { legacyId, pageId, from, to } of PRICE_CHANGES) {
+    const { modifiedCount } = await Product.updateOne({ legacyId, price: from }, { price: to });
+    if (modifiedCount) console.log(`price changed: ₹${from / 100} → ₹${to / 100} (${legacyId})`);
+    // the page's SEO title / description mention the price too
+    const page = await Page.findOne({ pageId });
+    const oldText = `₹${from / 100}`;
+    let changed = false;
+    for (const field of ['metaTitle', 'metaDescription']) {
+      if (page?.[field]?.includes(oldText)) { page[field] = page[field].replaceAll(oldText, `₹${to / 100}`); changed = true; }
+    }
+    if (changed) { await page.save(); console.log('price updated in SEO text of', page.path); }
+  }
+}
+
+/* The AapkaGeet logo set. Fields still holding an older built-in logo (or nothing) get these;
+ * logos uploaded in Admin → Settings are kept. */
+const BRANDING = {
+  'branding.logo': '/assets/images/aapkageet_logo-w600.png',
+  'branding.logoDark': '/assets/images/aapkageet_logo_light-w600.png',
+  'branding.checkoutLogo': '/assets/images/aapkageet_logo-w600.png',
+  'branding.favicon': '/assets/images/aapkageet_favicon-32.png',
+  'seo.ogImage': '/assets/images/aapkageet_og-w1200-h628.png',
+};
+const OLD_BUILT_IN_LOGO = /\/assets\/images\/(logo_HEADER_light_for_dark_2|so_checkout_strip|songaro_logo)/;
+
 async function seedSettings() {
   const s = await getSettings();
-  if (!s.branding.logo) {
-    s.branding.logo = '/assets/images/logo_HEADER_light_for_dark_2-w260.png';
-    s.branding.checkoutLogo = '/assets/images/so_checkout_strip_x320.png';
-    s.seo.ogImage = '/assets/images/logo_HEADER_light_for_dark_2-w1200-h628.png';
+  const created = !s.branding.logo;
+  if (created) {
     s.social.instagram = 'https://www.instagram.com/songaro.music/';
     s.social.youtube = 'https://www.youtube.com/@Songaromusic';
+  }
+  const updated = [];
+  for (const [field, value] of Object.entries(BRANDING)) {
+    const current = s.get(field);
+    if (!current || OLD_BUILT_IN_LOGO.test(current)) { s.set(field, value); updated.push(field); }
+  }
+  if (created || updated.length) {
     await s.save();
-    console.log('settings created');
+    console.log(created ? 'settings created' : `logo settings updated: ${updated.join(', ')}`);
   }
 }
 
@@ -178,6 +258,9 @@ async function seedAdmin() {
 }
 
 await connectDb();
+await renameSlugs();
+await removePages();
+await updatePrices();
 await seedPages();
 await seedProducts();
 await seedSettings();

@@ -1,4 +1,4 @@
-/* /products/personalised-song-aapki-kahani-aapka-geet-❤️ — generated from the original page; edit the section folders, not this list. */
+/* / (home page) — generated from the original page; edit the section folders, not this list. */
 import { joinSections } from '../../lib/buildSection';
 import main00 from './sections/main/00-shell-top';
 import main01 from './sections/main/01-hero';

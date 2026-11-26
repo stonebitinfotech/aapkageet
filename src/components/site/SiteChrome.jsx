@@ -6,14 +6,14 @@ import { runPageScripts } from '../../lib/runPageScripts';
 import { cartJson } from '../../storefront/cart';
 import './site.css';
 
-const DEFAULT_LOGO = '/assets/images/logo_HEADER_light_for_dark_2-w260.png';
-const NAV = [['/', 'Home'], ['/collections/all', 'All products'], ['/products/personalised-song-aapki-kahani-aapka-geet-❤️', 'Songaro Songs'], ['/blogs/news', 'News'], ['/pages/contact', 'Contact']];
+const DEFAULT_LOGO = '/assets/images/aapkageet_logo_light-w600.png'; // header is dark: light version
+const NAV = [['/', 'Home'], ['/blogs/news', 'News']];
 
 /* Header + the website's own footer section, for pages built in React (product, news, thank-you). */
 export default function SiteChrome({ children }) {
   const footer = useRef(null);
   const section = applySectionEdits(siteFooter, siteData?.sections);
-  const logo = siteData?.settings?.branding?.logo || DEFAULT_LOGO;
+  const logo = siteData?.settings?.branding?.logoDark || DEFAULT_LOGO;
   const count = cartJson().item_count;
 
   useEffect(() => { if (footer.current) runPageScripts(section.scripts); }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -22,7 +22,7 @@ export default function SiteChrome({ children }) {
     <div className="st">
       <header className="st-head">
         <div className="st-wrap st-head-in">
-          <a href="/" className="st-logo" aria-label={siteData?.settings?.general?.siteName || 'Home'}><img src={logo} alt="" /></a>
+          <a href="/" className="st-logo" aria-label={siteData?.settings?.general?.siteName || 'Home'}><img src={logo} alt="AapkaGeet" /></a>
           <nav className="st-nav" aria-label="Main">
             {NAV.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
           </nav>

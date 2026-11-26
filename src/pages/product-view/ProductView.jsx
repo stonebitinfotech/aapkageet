@@ -9,7 +9,7 @@ export default function ProductView() {
   const product = siteData?.product;
   const [image, setImage] = useState(0);
   const [qty, setQty] = useState(1);
-  if (!product) return <div className="st-wrap st-empty"><h1>Product not found</h1><a className="st-btn" href="/collections/all">See all products</a></div>;
+  if (!product) return <div className="st-wrap st-empty"><h1>Product not found</h1><a className="st-btn" href="/">Back to home</a></div>;
 
   const images = product.images?.length ? product.images : [];
   const available = product.available && (product.stock == null || product.stock > 0);

@@ -1,7 +1,3 @@
-import gridAll from '../templates/grid-all.html?raw';
-import gridAllEmpty from '../templates/grid-all-empty.html?raw';
-import gridFrontpage from '../templates/grid-frontpage.html?raw';
-import gridFrontpageEmpty from '../templates/grid-frontpage-empty.html?raw';
 import searchAll from '../templates/search-all.html?raw';
 import searchAllEmpty from '../templates/search-all-empty.html?raw';
 import searchNone from '../templates/search-none.html?raw';
@@ -13,14 +9,8 @@ import { escapeHtml } from './dom';
 
 /*
  * Product listings as the store's Section Rendering API returns them:
- *   /collections/all|frontpage?section_id=…&sort_by=…&filter.v.…
  *   /search?section_id=…&q=…
  */
-
-const COLLECTIONS = {
-  '/collections/all': { key: 'all', base: gridAll, empty: gridAllEmpty },
-  '/collections/frontpage': { key: 'frontpage', base: gridFrontpage, empty: gridFrontpageEmpty },
-};
 
 const encode = (text) => encodeURIComponent(text).replace(/%20/g, '+');
 
@@ -52,20 +42,7 @@ export function searchSection(q, params) {
   return { html, count: results.length };
 }
 
-export function collectionSection(path, params) {
-  const c = COLLECTIONS[path];
-  if (!c) return null;
-  return renderGridSection({
-    base: c.base,
-    empty: c.empty,
-    universe: orders[`${c.key}|manual`],
-    orderFor: (sort) => orders[`${c.key}|${sort}`] || null,
-    path,
-    params,
-  });
-}
-
 export async function renderListingSection(path, params) {
-  if (path === '/search') return params.get('q') ? searchSection(params.get('q'), params).html : null;
-  return collectionSection(path, params);
+  if (path !== '/search' || !params.get('q')) return null;
+  return searchSection(params.get('q'), params).html;
 }

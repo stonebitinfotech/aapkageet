@@ -6,6 +6,7 @@ import { HelpIcon, SearchIcon, BagIcon, ChevronDown, TagIcon, Visa, Mastercard }
 import { readCheckoutItems } from './checkoutItems';
 import { formatRupees } from '../../storefront/money';
 import { applyDiscountCode, createOrder, verifyPayment } from '../../services/api';
+import { runTestPayment } from '../../services/testPayment';
 import { clearCart } from '../../storefront/cart';
 import countries from './data/countries.json';
 import indianStates from './data/indian-states.json';
@@ -81,6 +82,18 @@ export default function CheckoutPage() {
     setPaying(true);
     try {
       const order = await createOrder({ email: email.trim(), billingAddress: address, items: apiItems, discountCode: discount?.code || null });
+      if (order.testPayment) {
+        // test mode (backend TEST_PAYMENTS=true): fake payment window instead of Razorpay, no money moves
+        const result = await runTestPayment(order);
+        if (result.status === 'paid') {
+          if (!new URLSearchParams(window.location.search).get('items')) clearCart(); // bought the cart
+          window.location.href = result.redirectUrl || '/';
+          return;
+        }
+        if (result.status === 'failed') setNotice(result.message);
+        setPaying(false);
+        return;
+      }
       await loadRazorpay();
       const razorpay = new window.Razorpay({
         key: order.razorpayKeyId,
@@ -128,7 +141,7 @@ export default function CheckoutPage() {
       <header className="co-header">
         <div className="co-header-in">
           <a href="/" className="co-logo" aria-label="Navigate to Online Store">
-            <img src={LOGO.src} alt={LOGO.alt} width="230" height="80" />
+            <img src={LOGO.src} alt={LOGO.alt} width="230" height="90" />
           </a>
           <a href="/cart" className="co-bag" aria-label="Cart"><BagIcon /></a>
         </div>

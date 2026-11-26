@@ -68,7 +68,7 @@
     coupon();
     var h=f.querySelector('.es-form-header .flex-fill');
     if(h && !h.querySelector('.sg-logo')){
-      h.innerHTML='<img class="sg-logo" src="/assets/images/Home.png" alt="aapkageet.in × Songaro">'
+      h.innerHTML='<img class="sg-logo" src="/assets/images/aapkageet_logo-w600.png" alt="AapkaGeet - Dil Ki Baat, Geeton Ke Saath">'
         +'<div class="sg-title">Let’s create <span>their song</span><span class="sg-nw"> ❤️</span></div>'
         +'<div class="sg-pills"><span class="sg-pill"><i class="sg-dot"></i>Ready in 30 mins</span><span class="sg-pill">📲 WhatsApp delivery</span></div>'
         +'<div class="sg-proof"><b>★★★★★</b> 30,000+ songs delivered</div>';

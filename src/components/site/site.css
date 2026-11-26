@@ -13,7 +13,7 @@ body { margin: 0; }
 
 .st-head { position: sticky; top: 0; z-index: 20; background: linear-gradient(160deg, var(--deep), var(--night)); color: #f6e3ec; box-shadow: 0 2px 16px rgba(42, 20, 33, 0.25); }
 .st-head-in { display: flex; align-items: center; gap: 24px; height: 68px; }
-.st-logo img { display: block; height: 38px; width: auto; filter: brightness(0) invert(1); }
+.st-logo img { display: block; height: 50px; width: auto; }
 .st-nav { display: flex; gap: 22px; margin-left: auto; }
 .st-nav a { text-decoration: none; font-weight: 500; font-size: 14px; opacity: 0.85; }
 .st-nav a:hover { opacity: 1; color: var(--gold); }

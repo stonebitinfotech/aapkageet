@@ -4,7 +4,10 @@ import { createApp } from './app.js';
 
 await connectDb();
 
-const server = createApp().listen(env.port, env.host, () => console.log(`aapkageet.in ready on http://${env.host}:${env.port}`));
+const server = createApp().listen(env.port, env.host, () => {
+  console.log(`aapkageet.in ready on http://${env.host}:${env.port}`);
+  if (env.testPayments) console.log('TEST PAYMENTS ON: orders are paid with a fake payment window, no money is taken.');
+});
 
 server.on('error', (error) => {
   if (error.code === 'EADDRINUSE') {

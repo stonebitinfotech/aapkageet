@@ -6,10 +6,17 @@
  */
 export const siteData = typeof window !== 'undefined' ? window.__SITE_DATA__ || null : null;
 
-/* Logo files of the original site, replaced by the logo set in Admin → Settings. */
-const ORIGINAL_LOGOS = /\/assets\/images\/logo_HEADER_light_for_dark_2[^"')\s]*?\.png/g;
+/* The site's built-in AapkaGeet logo files, replaced by the logos set in Admin → Settings
+ * ("Logo" on light backgrounds, "Logo for dark backgrounds" on the dark footers). */
+const DEFAULT_LOGOS = [
+  [/\/assets\/images\/aapkageet_logo_light(?:-w\d+)?\.png/g, 'logoDark'],
+  [/\/assets\/images\/aapkageet_logo(?:-w\d+)?\.png/g, 'logo'],
+];
 
 export function brandHtml(html) {
-  const logo = siteData?.settings?.branding?.logo;
-  return logo && !logo.includes('logo_HEADER_light_for_dark_2') ? html.replace(ORIGINAL_LOGOS, logo) : html;
+  const branding = siteData?.settings?.branding || {};
+  return DEFAULT_LOGOS.reduce((out, [pattern, key]) => {
+    const custom = branding[key];
+    return custom && !custom.startsWith('/assets/images/aapkageet_logo') ? out.replace(pattern, custom) : out;
+  }, html);
 }

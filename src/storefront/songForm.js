@@ -1,5 +1,6 @@
 import { createOrder, verifyPayment } from '../services/api';
 import { clearCart } from './cart';
+import { runTestPayment } from '../services/testPayment';
 
 /*
  * The "Create your song" popup form (EasySell) on the product page.
@@ -84,9 +85,20 @@ async function placeOrder(body) {
       details,
       source: 'song-form',
     });
-    await loadRazorpay();
+    if (!order.testPayment) await loadRazorpay();
   } catch (error) {
     return failed(error.status && error.status < 500 || error.status === 503 ? error.message : 'Something went wrong while starting your payment. Please try again.');
+  }
+
+  // Test mode (backend TEST_PAYMENTS=true): fake payment window instead of Razorpay, no money moves.
+  if (order.testPayment) {
+    const result = await runTestPayment(order);
+    if (result.status === 'paid') {
+      clearCart();
+      window.location.href = result.redirectUrl || '/';
+      return new Promise(() => {}); // keep the form busy while the thank-you page loads
+    }
+    return failed(result.status === 'failed' ? result.message : 'Payment was not completed. You can try again.');
   }
 
   // The form keeps its "loading" state until this answer comes back: closing the payment window re-enables it.

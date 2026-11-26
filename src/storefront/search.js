@@ -1,5 +1,5 @@
 import known from './data/search-known.json';
-import { products } from './catalog';
+import { products, productById } from './catalog';
 
 /*
  * Search over the product catalogue.
@@ -93,8 +93,10 @@ export function searchProducts(query) {
   const q = normalise(query);
   if (!q) return [];
   if (q === '*') return products.map((p) => String(p.id));
-  const known_ = recorded(known.results, q);
-  if (known_?.length) return known_.map(String);
+  // recorded answers can name products that were taken off the site: keep only those still for sale
+  const live = (ids) => (ids || []).map(String).filter((id) => productById(id));
+  const known_ = live(recorded(known.results, q));
+  if (known_.length) return known_;
 
   const terms = tokens(q);
   if (terms.length) {
@@ -103,7 +105,8 @@ export function searchProducts(query) {
     const some = rank(terms, false);
     if (some.length) return some;
   }
-  return known.results.xyz.map(String);
+  const fallback = live(known.results.xyz);
+  return fallback.length ? fallback : products.slice(0, 1).map((p) => String(p.id));
 }
 
 /* "<span>digital </span><mark>plan</mark><span>ner</span>" — the way the store highlights suggestions */

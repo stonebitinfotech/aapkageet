@@ -12,6 +12,7 @@ router.post('/contact', formLimiter, pub.contact);
 router.post('/checkout/discount', formLimiter, pub.checkDiscount);
 router.post('/checkout/order', formLimiter, pub.createOrder);
 router.post('/checkout/verify', pub.verifyPayment);
+router.post('/checkout/test-pay', pub.testPay); // only answers when TEST_PAYMENTS=true (never in production)
 
 router.get('/site/settings', publicSettings);
 router.get('/site/bootstrap', pub.bootstrap);

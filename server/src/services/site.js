@@ -14,6 +14,17 @@ import { getSettings } from '../models/Setting.js';
 const routesFile = path.join(env.projectRoot, 'src', 'routes.json');
 const routes = fs.existsSync(routesFile) ? JSON.parse(fs.readFileSync(routesFile, 'utf8')) : [];
 const byPath = new Map(routes.map((r) => [r.path, r]));
+const byId = new Map(routes.map((r) => [r.id, r]));
+
+/* Pages that were removed from the site: their old addresses (and anything below them) go to the home page. */
+const REMOVED = ['/collections', '/pages/contact'];
+const isRemoved = (p) => REMOVED.some((r) => p === r || p.startsWith(`${r}/`));
+
+/* A product's address. A designed product page can live somewhere else (the song page is the home page "/"). */
+export function productUrl(product) {
+  const route = product.pageId && byId.get(product.pageId);
+  return route && !route.path.startsWith('/products/') ? route.path : `/products/${encodeURIComponent(product.slug)}`;
+}
 
 const clean = (p) => {
   let s = p.split('?')[0];
@@ -30,10 +41,14 @@ export async function resolvePath(rawPath, query = {}) {
     let product = await Product.findOne({ $or: [{ slug }, { oldSlugs: slug }] }).lean();
     // the original product address of a designed page whose slug was changed later
     if (!product && byPath.has(p)) product = await Product.findOne({ pageId: byPath.get(p).id }).lean();
-    if (!product || product.status !== 'active') return { pageId: 'not-found', status: 404 };
-    if (product.slug !== slug) return { redirect: `/products/${encodeURIComponent(product.slug)}` };
+    if (!product) return { pageId: 'not-found', status: 404 };
+    if (product.status !== 'active') return { redirect: '/' }; // taken off the site: old links go to the home page
+    const url = productUrl(product);
+    if (product.slug !== slug || !url.startsWith('/products/')) return { redirect: url };
     return { pageId: product.pageId || 'product-view', status: 200, product };
   }
+
+  if (isRemoved(p)) return { redirect: '/' };
 
   if (p === '/blogs/news') {
     const page = Math.max(1, parseInt(query.page, 10) || 1);
@@ -57,6 +72,11 @@ export async function resolvePath(rawPath, query = {}) {
   if (p === '/admin' || p.startsWith('/admin/')) return { pageId: 'admin', status: 200, plain: true };
 
   const route = byPath.get(p);
+  if (route?.product) {
+    // a product page used at another address (the home page): load its product like /products/<slug> does
+    const product = await Product.findOne({ pageId: route.id, status: 'active' }).lean();
+    return { pageId: route.id, status: 200, product: product || undefined };
+  }
   if (route) return { pageId: route.id, status: 200, plain: route.id === 'checkout' };
   return { pageId: 'not-found', status: 404 };
 }
@@ -67,7 +87,7 @@ function toCatalog(products) {
     id: p.legacyId || String(p._id),
     handle: p.slug,
     title: p.title,
-    url: `/products/${encodeURIComponent(p.slug)}`,
+    url: productUrl(p),
     vendor: p.vendor || '',
     type: p.type || '',
     tags: p.tags || [],
@@ -126,7 +146,7 @@ function metaFor(resolved, page, settings) {
     title = item.metaTitle || (resolved.product?.pageId ? title : `${item.title}${suffix}`);
     description = item.metaDescription || item.shortDescription || item.excerpt || description;
     image = item.images?.[0]?.url || item.coverImage || image;
-    canonical = resolved.product ? `/products/${encodeURIComponent(item.slug)}` : `/blogs/news/${item.slug}`;
+    canonical = resolved.product ? productUrl(item) : `/blogs/news/${item.slug}`;
   }
   if (resolved.newsPage) title = `News${suffix}`;
   if (resolved.pageId === 'thank-you') title = `Thank you for your order${suffix}`;
@@ -176,12 +196,13 @@ export function injectHtml(html, data) {
 /* sitemap.xml */
 export async function sitemap() {
   const [products, news] = await Promise.all([
-    Product.find({ status: 'active' }).select('slug updatedAt').lean(),
+    Product.find({ status: 'active' }).select('slug pageId updatedAt').lean(),
     News.find({ status: 'published', publishedAt: { $lte: new Date() } }).select('slug updatedAt').lean(),
   ]);
   const urls = [
     ...routes.filter((r) => !['not-found', 'checkout', 'cart', 'search'].includes(r.id) && !r.path.startsWith('/products/')).map((r) => ({ loc: r.path })),
-    ...products.map((p) => ({ loc: `/products/${encodeURIComponent(p.slug)}`, lastmod: p.updatedAt })),
+    // products shown on another page (the home page) are already listed through their route
+    ...products.filter((p) => productUrl(p).startsWith('/products/')).map((p) => ({ loc: productUrl(p), lastmod: p.updatedAt })),
     { loc: '/blogs/news' },
     ...news.map((n) => ({ loc: `/blogs/news/${n.slug}`, lastmod: n.updatedAt })),
   ];

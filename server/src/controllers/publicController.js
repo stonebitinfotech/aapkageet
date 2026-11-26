@@ -70,7 +70,7 @@ function cleanDetails(details) {
 export const createOrder = asyncHandler(async (req, res) => {
   const email = clean(req.body.email, 200).toLowerCase();
   if (!EMAIL.test(email)) throw new ApiError(400, 'Enter a valid email', { email: 'Enter a valid email' });
-  await razorpayConfig(); // payments must be set up before an order is saved
+  if (!env.testPayments) await razorpayConfig(); // payments must be set up before an order is saved
   const lines = await priceItems(req.body.items);
   const subtotal = lines.reduce((s, l) => s + l.price * l.quantity, 0);
   const disc = await discountFor(req.body.discountCode, subtotal);
@@ -91,7 +91,13 @@ export const createOrder = asyncHandler(async (req, res) => {
     total,
     details: cleanDetails(req.body.details),
     source: req.body.source === 'song-form' ? 'song-form' : 'checkout',
+    ...(env.testPayments && { payment: { provider: 'test' }, notes: 'TEST ORDER: made with the fake test payment, no money was received.' }),
   });
+
+  if (env.testPayments) {
+    // the site shows its own fake payment window and then calls /checkout/test-pay
+    return res.status(201).json({ orderId: String(order._id), number: order.number, testPayment: true, amount: total, currency: 'INR' });
+  }
 
   let rzp, keyId;
   try {
@@ -127,6 +133,20 @@ export const verifyPayment = asyncHandler(async (req, res) => {
     throw new ApiError(400, 'Payment could not be verified');
   }
   await markPaid(order, { razorpayPaymentId: razorpay_payment_id, razorpaySignature: razorpay_signature });
+  res.json({ ok: true, number: order.number, redirectUrl: `/pages/thank-you?order=${encodeURIComponent(order.number)}` });
+});
+
+/* Test mode only (TEST_PAYMENTS=true, never in production): the fake payment window's answer. */
+export const testPay = asyncHandler(async (req, res) => {
+  if (!env.testPayments) throw new ApiError(404, 'Not found');
+  const { orderId, outcome } = req.body || {};
+  const order = await Order.findById(orderId).catch(() => null);
+  if (!order || order.payment.provider !== 'test') throw new ApiError(400, 'Order not found');
+  if (outcome !== 'success') {
+    if (order.status === 'pending') { order.status = 'failed'; await order.save(); }
+    throw new ApiError(402, 'Test payment failed (you chose "Fail payment"). You can try again.');
+  }
+  await markPaid(order, { razorpayPaymentId: `test_${Date.now()}`, method: 'test' });
   res.json({ ok: true, number: order.number, redirectUrl: `/pages/thank-you?order=${encodeURIComponent(order.number)}` });
 });
 

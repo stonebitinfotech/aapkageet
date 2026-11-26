@@ -4,6 +4,6 @@
 export const PAYMENT_PROVIDER = 'Razorpay';
 
 export const LOGO = {
-  src: '/assets/images/so_checkout_strip_x320.png',
-  alt: 'aapkageet.in - personalised songs by Songaro',
+  src: '/assets/images/aapkageet_logo-w600.png',
+  alt: 'AapkaGeet - Dil Ki Baat, Geeton Ke Saath',
 };
