@@ -31,7 +31,8 @@ const EXTRA = [
 const routes = [...JSON.parse(read('src/routes.json')), ...EXTRA];
 const byId = (id) => routes.find((r) => r.id === id);
 const NOT_FOUND = byId('not-found');
-const API = 'http://localhost:5000';
+// backend address for npm run dev / preview (same port as PORT in server/.env)
+const API = process.env.API_URL || 'http://localhost:5107';
 
 function cleanPath(urlPath) {
   let p = urlPath.split('?')[0];
@@ -151,9 +152,9 @@ function sitePages() {
 
 export default defineConfig({
   plugins: [react(), sitePages()],
-  // npm run dev: the backend (server/, port 5000) answers /api and /uploads
-  server: { proxy: { '/api': 'http://localhost:5000', '/uploads': 'http://localhost:5000' } },
-  preview: { proxy: { '/api': 'http://localhost:5000', '/uploads': 'http://localhost:5000' } },
+  // npm run dev: the backend (server/, PORT in server/.env) answers /api and /uploads
+  server: { proxy: { '/api': API, '/uploads': API } },
+  preview: { proxy: { '/api': API, '/uploads': API } },
   build: {
     // public/assets holds the site's images, media, fonts and theme files;
     // keep Vite's own bundle in a separate folder

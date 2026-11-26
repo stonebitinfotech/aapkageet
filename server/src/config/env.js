@@ -12,7 +12,8 @@ function required(name) {
 export const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   isProduction: process.env.NODE_ENV === 'production',
-  port: Number(process.env.PORT) || 5000,
+  port: Number(process.env.PORT) || 5107,
+  host: process.env.HOST || '127.0.0.1',
   mongoUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/aapkageet',
   siteUrl: (process.env.SITE_URL || 'https://aapkageet.in').replace(/\/$/, ''),
   corsOrigins: (process.env.CORS_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean),

@@ -7,7 +7,7 @@ cd server
 npm install
 cp .env.example .env        # fill in JWT_SECRET, ENCRYPTION_KEY, ADMIN_EMAIL, ADMIN_PASSWORD
 npm run seed                # imports all website pages/sections, products, settings, first admin
-npm run dev                 # http://localhost:5000  (npm start in production)
+npm run dev                 # http://localhost:5107  (PORT in .env; production: pm2 start ecosystem.config.cjs from the project root)
 ```
 
 ## Structure

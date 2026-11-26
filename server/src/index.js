@@ -3,4 +3,14 @@ import { connectDb } from './config/db.js';
 import { createApp } from './app.js';
 
 await connectDb();
-createApp().listen(env.port, () => console.log(`API ready on http://localhost:${env.port}`));
+
+const server = createApp().listen(env.port, env.host, () => console.log(`aapkageet.in ready on http://${env.host}:${env.port}`));
+
+server.on('error', (error) => {
+  if (error.code === 'EADDRINUSE') {
+    console.error(`Port ${env.port} is already used by another program (maybe another site). Set a free PORT in server/.env.`);
+  } else {
+    console.error(error);
+  }
+  process.exit(1);
+});
