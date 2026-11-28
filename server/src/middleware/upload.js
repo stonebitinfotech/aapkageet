@@ -7,7 +7,7 @@ import { ApiError } from '../utils/http.js';
 
 const ALLOWED = {
   'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif', 'image/svg+xml': '.svg',
-  'image/x-icon': '.ico', 'image/vnd.microsoft.icon': '.ico', 'video/mp4': '.mp4', 'audio/mpeg': '.mp3', 'application/pdf': '.pdf',
+  'image/x-icon': '.ico', 'image/vnd.microsoft.icon': '.ico', 'video/mp4': '.mp4', 'video/webm': '.webm', 'audio/mpeg': '.mp3', 'application/pdf': '.pdf',
 };
 
 const storage = multer.diskStorage({

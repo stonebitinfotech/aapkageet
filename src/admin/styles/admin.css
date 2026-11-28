@@ -227,6 +227,7 @@ textarea.ad-input { min-height: 96px; resize: vertical; }
 .ad-media-item .ad-check { position: absolute; top: 8px; left: 8px; }
 .ad-image-field { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .ad-image-field .preview { width: 72px; height: 72px; border-radius: 10px; border: 1px solid var(--line); background: #f6eef2 center/contain no-repeat; }
+.ad-image-field video.preview { width: 128px; object-fit: cover; background: #1d1418; }
 .ad-drop { display: grid; place-items: center; gap: 6px; padding: 22px; border: 2px dashed var(--rose-line); border-radius: 12px; background: #fdf7fa; color: var(--mute); text-align: center; cursor: pointer; }
 .ad-drop.over { border-color: var(--pink); background: var(--pink-soft); }
 

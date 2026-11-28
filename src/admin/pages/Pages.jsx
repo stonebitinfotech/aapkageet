@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Icon from '../components/Icon';
-import { ImageField } from '../components/Media';
+import { ImageField, MediaField } from '../components/Media';
 import { SeoFields } from '../components/SeoFields';
 import { Badge, Card, Empty, Field, Input, PageHeader, Tabs, useUi } from '../components/ui';
 import { api } from '../lib/api';
@@ -57,6 +57,7 @@ export function PagesList() {
 function FieldInput({ field, value, onChange }) {
   const label = <>{field.label} <span className="faint">· {field.context}</span></>;
   if (field.type === 'image') return <ImageField label={label} value={value} onChange={onChange} />;
+  if (field.type === 'video' || field.type === 'audio') return <MediaField kind={field.type} label={label} value={value} onChange={onChange} />;
   return (
     <Field label={label}>
       {(id) => (field.type === 'textarea'
