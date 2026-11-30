@@ -99,10 +99,13 @@ async function syncCode(page) {
     const same = section.originalMarkup === file.markup
       && key(section.originalScripts, 'js') === key(file.scripts, 'js') && key(section.originalStyles, 'css') === key(file.styles, 'css');
     if (same) continue;
+    // text/image/video field edits change only the markup (they don't set `edited`): keep those too
+    const untouched = !section.edited && section.markup === section.originalMarkup;
     section.originalMarkup = file.markup;
     section.originalScripts = file.scripts;
     section.originalStyles = file.styles;
-    if (!section.edited) { section.markup = file.markup; section.scripts = file.scripts; section.styles = file.styles; }
+    if (untouched) { section.markup = file.markup; section.scripts = file.scripts; section.styles = file.styles; }
+    else console.log(`  kept admin edits of section "${section.key}" on ${page.path} (new code not applied; Reset the section in the admin panel to take it)`);
     changed++;
   }
   if (changed) { await page.save(); console.log('updated code of', changed, 'section(s) on', page.path); }

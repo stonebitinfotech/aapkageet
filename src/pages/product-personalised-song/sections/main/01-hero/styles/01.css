@@ -130,3 +130,30 @@
 #sghGoT{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
 @container sgh (max-width:380px){.sgh-warn span{white-space:normal;font-size:11.5px}}
 @container sgh (max-width:440px){.sgh-warn span{font-size:11.8px}.sgh-warn{gap:6px;padding-right:10px}}
+
+/* "Kiske liye banana hai gaana?" picker at the top of the hero box */
+#sgh .sgk{margin:0 0 12px;text-align:center}
+#sgh .sgk-h{margin:2px 0 12px;font-size:18px;line-height:1.25;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+#sgh .sgk-h em{font-style:normal;color:var(--pink)}
+#sgh .sgk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#sgh .sgk-t{position:relative;display:block;aspect-ratio:3/4.1;padding:0;border:2px solid #ecbccd;border-radius:14px;overflow:hidden;background:#f6eef2;cursor:pointer;font:inherit;transition:transform .15s,border-color .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+#sgh .sgk-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+#sgh .sgk-t::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(28,10,18,.82) 100%)}
+#sgh .sgk-t span{position:absolute;left:4px;right:4px;bottom:8px;z-index:1;color:#fff;font-size:13px;line-height:1.15;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+#sgh .sgk-t:hover{transform:translateY(-2px);border-color:#f5c04a}
+#sgh .sgk-t:hover img{transform:scale(1.05)}
+#sgh .sgk-t.on{border-color:#f5c04a;box-shadow:0 0 0 2px rgba(245,192,74,.45),0 10px 22px -12px rgba(160,100,0,.6)}
+#sgh .sgk-t:focus-visible,#sgh .sgk-more:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+#sgh .sgk-more{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:10px 0 0;padding:13px 16px;border:1.5px dashed #e3b3c4;border-radius:14px;background:#fffafc;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
+#sgh .sgk-more b{font-weight:700}
+#sgh .sgk-more span{color:var(--pink);font-weight:700;white-space:nowrap}
+#sgh .sgk-more:hover{background:#fdf0f5;border-color:var(--pink)}
+#sgh .sgk-or{display:flex;align-items:center;gap:10px;margin:14px 0 2px;color:var(--mute);font-size:13px;font-weight:600}
+#sgh .sgk-or::before,#sgh .sgk-or::after{content:"";flex:1;height:1px;background:var(--line)}
+@media (max-width:420px){
+  #sgh .sgk-h{font-size:16.5px}
+  #sgh .sgk-grid{gap:6px}
+  #sgh .sgk-t{border-radius:12px}
+  #sgh .sgk-t span{font-size:11.5px;bottom:6px}
+  #sgh .sgk-more{padding:12px 13px;font-size:13px}
+}

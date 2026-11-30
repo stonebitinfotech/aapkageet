@@ -27,21 +27,39 @@
   eta(); setInterval(eta, 30000);
   inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('sghGo').click(); } });
 
-  // After the order form opens, put the typed name into its "Their name" field.
-  document.getElementById('sghGo').addEventListener('click', function(){
-    var n = clean(inp.value); if(!n) return;
+  // After the order form opens, put the typed name into its "Their name" field and the picked
+  // person (Wife / Girlfriend / Husband / Boyfriend tile) into "Who's this special song for?".
+  var rel = '';
+  function setVal(el, v){
+    var proto = el.tagName === 'SELECT' ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+    Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, v);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function prefill(){
+    var n = clean(inp.value), r = rel; if(!n && !r) return;
     var tries = 0, iv = setInterval(function(){
-      var f = document.getElementById('es-text3312');
+      var f = document.getElementById('es-text3312'), s = document.getElementById('es-select8099');
       if(f && f.offsetParent !== null){
         clearInterval(iv);
-        if(!f.value){
-          var set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
-          set.call(f, n);
-          f.dispatchEvent(new Event('input', { bubbles: true }));
-          f.dispatchEvent(new Event('change', { bubbles: true }));
+        if(n && !f.value) setVal(f, n);
+        if(r && s){
+          var re = new RegExp('\\b' + r + '\\b', 'i');
+          for(var i = 0; i < s.options.length; i++){ if(s.options[i].value && re.test(s.options[i].text)){ setVal(s, s.options[i].value); break; } }
         }
       } else if(++tries > 40) clearInterval(iv);
     }, 150);
+  }
+  document.getElementById('sghGo').addEventListener('click', prefill);
+
+  // "Kiske liye banana hai gaana?" tiles: tap one → the form opens with that person already picked.
+  var K = document.getElementById('sgk');
+  if(K) K.addEventListener('click', function(e){
+    var b = e.target.closest('[data-rel]'); if(!b) return;
+    rel = b.getAttribute('data-rel');
+    [].forEach.call(K.querySelectorAll('.sgk-t'), function(t){ t.classList.toggle('on', t === b); });
+    if(window.sgOpenForm) window.sgOpenForm(); else { document.getElementById('sghGo').click(); return; }
+    prefill();
   });
 
   // Three reaction reels play one after the other; each has its own tag + caption.
