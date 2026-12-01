@@ -108,7 +108,17 @@ async function syncCode(page) {
     else console.log(`  kept admin edits of section "${section.key}" on ${page.path} (new code not applied; Reset the section in the admin panel to take it)`);
     changed++;
   }
-  if (changed) { await page.save(); console.log('updated code of', changed, 'section(s) on', page.path); }
+  // sections added to the site files since the first import (e.g. a new block on the song page)
+  const known = new Set(page.sections.map((s) => s.key));
+  const added = [...files.values()].filter((s) => !known.has(s.key));
+  if (added.length) {
+    page.sections.push(...added);
+    const order = new Map([...files.keys()].map((key, i) => [key, i]));
+    page.sections.forEach((s) => { if (order.has(s.key)) s.order = order.get(s.key); });
+    page.sections.sort((a, b) => a.order - b.order);
+    added.forEach((s) => console.log(`  added section "${s.key}" on ${page.path}`));
+  }
+  if (changed || added.length) { await page.save(); console.log('updated code of', changed, 'section(s) on', page.path); }
 }
 
 async function seedPages() {

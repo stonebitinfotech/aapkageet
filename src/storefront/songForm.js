@@ -74,20 +74,32 @@ async function placeOrder(body) {
   }));
 
   const [firstName, ...rest] = name.split(' ');
+  const result = await payForSong({
+    email,
+    name,
+    phone,
+    billingAddress: { country: 'IN', firstName, lastName: rest.join(' '), address: field('address'), city: field('city'), state: field('province'), pin: field('zip') },
+    items,
+    discountCode,
+    details,
+  });
+  return failed(result.message);
+}
+
+/*
+ * Saves the song order (with every form answer) and takes the payment: Razorpay, or the fake
+ * payment window in test mode. On success the page moves to the thank-you page and this never
+ * resolves (the form stays busy); otherwise it resolves to { ok: false, message }.
+ * Used by the chat-style song form (window.sgCheckout.pay) and the old EasySell form above.
+ */
+export async function payForSong({ email, name, phone, billingAddress, items, discountCode, details }) {
+  const failure = (message) => ({ ok: false, message });
   let order;
   try {
-    order = await createOrder({
-      email,
-      phone,
-      billingAddress: { country: 'IN', firstName, lastName: rest.join(' '), address: field('address'), city: field('city'), state: field('province'), pin: field('zip') },
-      items,
-      discountCode,
-      details,
-      source: 'song-form',
-    });
+    order = await createOrder({ email, phone, billingAddress, items, discountCode, details, source: 'song-form' });
     if (!order.testPayment) await loadRazorpay();
   } catch (error) {
-    return failed(error.status && error.status < 500 || error.status === 503 ? error.message : 'Something went wrong while starting your payment. Please try again.');
+    return failure(error.status && error.status < 500 || error.status === 503 ? error.message : 'Something went wrong while starting your payment. Please try again.');
   }
 
   // Test mode (backend TEST_PAYMENTS=true): fake payment window instead of Razorpay, no money moves.
@@ -98,7 +110,7 @@ async function placeOrder(body) {
       window.location.href = result.redirectUrl || '/';
       return new Promise(() => {}); // keep the form busy while the thank-you page loads
     }
-    return failed(result.status === 'failed' ? result.message : 'Payment was not completed. You can try again.');
+    return failure(result.status === 'failed' ? result.message : 'Payment was not completed. You can try again.');
   }
 
   // The form keeps its "loading" state until this answer comes back: closing the payment window re-enables it.
@@ -117,10 +129,10 @@ async function placeOrder(body) {
           clearCart();
           window.location.href = result.redirectUrl || '/';
         } catch {
-          resolve(failed(`We received your payment but could not confirm it automatically. Please contact us with order ${order.number}.`));
+          resolve(failure(`We received your payment but could not confirm it automatically. Please contact us with order ${order.number}.`));
         }
       },
-      modal: { ondismiss: () => resolve(failed('Payment was not completed. You can try again.')) },
+      modal: { ondismiss: () => resolve(failure('Payment was not completed. You can try again.')) },
     });
     razorpay.on('payment.failed', () => {}); // Razorpay shows the reason and lets the customer retry
     razorpay.open();

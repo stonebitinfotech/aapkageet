@@ -138,6 +138,7 @@ window.sgOpenForm = window.sgOpenForm || function(){
     if(!player.paused){ player.pause(); resetNotes(); }
     var hero = document.getElementById('sghGo');
     if(hero) hero.click(); else window.sgOpenForm();          // hero path also pre-fills the typed name
+    if(window.sgSongForm){ window.sgSongForm.set({ occasion: [m.t, m.fill], rel: m.rel }); return; }
     [450, 1200, 2200].forEach(function(t){ setTimeout(function(){ if(!exact(m)) prefill(m); }, t); });
   }
 

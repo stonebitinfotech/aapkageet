@@ -38,6 +38,7 @@
   }
   function prefill(){
     var n = clean(inp.value), r = rel; if(!n && !r) return;
+    if(window.sgSongForm){ window.sgSongForm.set({ name: n, rel: r }); return; } // goes along to /create-song
     var tries = 0, iv = setInterval(function(){
       var f = document.getElementById('es-text3312'), s = document.getElementById('es-select8099');
       if(f && f.offsetParent !== null){

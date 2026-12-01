@@ -6,6 +6,11 @@
     "product": "personalised-song-aapki-kahani-aapka-geet"
   },
   {
+    "path": "/create-song",
+    "id": "create-song",
+    "bodyAttrs": "class=\"sgz-page\""
+  },
+  {
     "path": "/cart",
     "id": "cart",
     "bodyAttrs": "class=\"gradient animate--hover-3d-lift\""

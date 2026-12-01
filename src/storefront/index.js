@@ -1,6 +1,7 @@
 import { handleRequest } from './server';
 import { enhanceForms } from './forms';
-import { isFormAppUrl, handleFormAppRequest } from './songForm';
+import { isFormAppUrl, handleFormAppRequest, payForSong } from './songForm';
+import { applyDiscountCode } from '../services/api';
 
 /*
  * The storefront replaces the Shopify server for this site: the theme scripts keep calling
@@ -14,6 +15,8 @@ export function installStorefront() {
   installed = true;
   installFetch();
   installXhr();
+  // the chat-style song form on the home page (section main/03-song-form) is a plain page script: it pays through these
+  window.sgCheckout = { pay: payForSong, checkDiscount: applyDiscountCode };
 }
 
 function sameOrigin(input) {

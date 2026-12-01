@@ -10,7 +10,7 @@ const NAMES = {
   'main/02-hero-enhancements': 'Top banner extras — name preview, voice choice, order pop-ups',
   'main/03-product-form': 'Hidden shop buttons (Add to cart / Buy it now)',
   'main/04-offer-panel': 'Offer box — countdown, sample tiles, sticky buy bar',
-  'main/05-order-form-styling': 'Order form popup — heading, pills, hints, labels',
+  'main/05-order-form-styling': 'Old order form (EasySell) styling — not used any more',
   'main/06-song-player': 'Song player — real sample songs',
   'main/07-occasions': 'Occasions — a card for every occasion',
   'main/08-deliveries': 'Real deliveries — WhatsApp screenshots',

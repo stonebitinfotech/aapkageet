@@ -83,7 +83,7 @@ export const createOrder = asyncHandler(async (req, res) => {
     number: await nextOrderNumber(),
     email,
     phone: clean(req.body.phone, 50),
-    billingAddress: { country: clean(a.country, 5), firstName: clean(a.firstName, 100), lastName: clean(a.lastName, 100), address: clean(a.address, 300), city: clean(a.city, 100), state: clean(a.state, 10), pin: clean(a.pin, 12) },
+    billingAddress: { country: clean(a.country, 5), firstName: clean(a.firstName, 100), lastName: clean(a.lastName, 100), address: clean(a.address, 300), city: clean(a.city, 100), state: clean(a.state, 60), pin: clean(a.pin, 12) },
     items: lines,
     subtotal,
     discountCode: disc.discount?.code,
@@ -216,12 +216,12 @@ export const liveOrders = asyncHandler(async (_req, res) => {
   if (!liveCache.data || Date.now() - liveCache.at > 60000) {
     const since = new Date(Date.now() - 3 * 3600000);
     const orders = await Order.find({ source: 'song-form', status: { $in: ['paid', 'processing', 'delivered'] }, 'payment.paidAt': { $gte: since } })
-      .sort({ 'payment.paidAt': -1 }).limit(30).select('billingAddress.firstName billingAddress.city details payment.paidAt').lean();
+      .sort({ 'payment.paidAt': -1 }).limit(30).select('billingAddress.firstName billingAddress.city billingAddress.state details payment.paidAt').lean();
     // form answer without emoji ("My Girlfriend ❤️" → "My Girlfriend"); the page adds its own icons
     const answer = (o, start) => (o.details?.find((d) => d.label.toLowerCase().startsWith(start))?.value || '').replace(/[^\p{L}\p{N}\s()'/&.-]/gu, '').trim();
     const recent = orders.map((o) => ({
       n: (o.billingAddress?.firstName || 'Someone').split(' ')[0].slice(0, 20),
-      p: o.billingAddress?.city || '',
+      p: o.billingAddress?.city || o.billingAddress?.state || '', // the song form asks only PIN code + state
       r: answer(o, "who's this").replace(/^my\s+/i, ''),
       o: answer(o, "what's the occasion"),
       t: new Date(o.payment.paidAt).getTime(),

@@ -1,0 +1,215 @@
+<!-- Song order form page (/create-song): a 7-step chat. Every "Create song" button on the home page links here.
+     Words in {curly braces} are filled in as the customer answers:
+     {name} {Name} their name · {rel} who it is for · {her} her/his/their · {She} She/He/They · {is} is/are
+     {occasion} the occasion · {A} A/An before the occasion · {eta} delivery time · {n} songs ordered in the last hour
+     {price} the price (from Admin → Products, after any coupon) · {step} / {pct} how far along the form is -->
+<link href="/assets/css/google-poppins-400-500-600-700-800-900.css" rel="stylesheet">
+<!-- @style 01.css -->
+<div class="sgz" id="sgz">
+  <div class="sgz-card">
+    <header class="sgz-top">
+      <a class="sgz-home" href="/"><img class="sgz-logo" src="/assets/images/aapkageet_logo-w300.png" alt="Aapkageet" width="150" height="38"></a>
+      <button type="button" class="sgz-x" id="sgzX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+
+    <h1 class="sgz-vh">Create your personalised song</h1>
+    <div class="sgz-body" id="sgzBody">
+      <div class="sgz-bar"><i id="sgzBar"></i></div>
+      <div class="sgz-meta">
+        <button type="button" class="sgz-back" id="sgzBack">&larr; Back</button>
+        <span id="sgzStepN" data-t>Step {step} of 7</span>
+        <span id="sgzPct" data-t>&#127925; {pct}% done</span>
+      </div>
+
+      <div class="sgz-sum" id="sgzSum">
+        <i aria-hidden="true">&#128191;</i>
+        <div><b data-t>A song for your {rel} {name}</b><small id="sgzSumS"></small></div>
+      </div>
+      <p class="sgz-note" id="sgzHot" data-t>&#128293; <b>{n} songs</b> ordered in the last hour</p>
+      <p class="sgz-note" id="sgzEta" data-t>&#9889; Finish now and <b>{Name}</b> gets the song by <b>{eta}</b></p>
+
+      <div class="sgz-you" id="sgzYou"></div>
+
+      <!-- 1. who is it for -->
+      <section class="sgz-s" data-step="rel">
+        <div class="sgz-bot"><i aria-hidden="true">&#9835;</i><div><b>Hi! &#128075; Let&rsquo;s make a special song together &#127926;</b><p>Who is this song for?</p></div></div>
+        <div class="sgz-grid">
+          <button type="button" class="sgz-o sgz-ph" data-v="My Wife 💍"><img src="/assets/images/so_card_wife-w600.jpg" alt="" width="300" height="200" loading="lazy" style="object-position:30% 40%"><span>My Wife<br>&#128141;</span></button>
+          <button type="button" class="sgz-o sgz-ph" data-v="My Girlfriend ❤️"><img src="/assets/images/so_card_partner-w600.jpg" alt="" width="300" height="200" loading="lazy" style="object-position:70% 40%"><span>My Girlfriend<br>&#10084;&#65039;</span></button>
+          <button type="button" class="sgz-o sgz-ph" data-v="My Husband 💍"><img src="/assets/images/so_card_distance-w600.jpg" alt="" width="300" height="200" loading="lazy" style="object-position:60% 40%"><span>My Husband<br>&#128141;</span></button>
+          <button type="button" class="sgz-o sgz-ph" data-v="My Boyfriend ❤️"><img src="/assets/images/so_card_anniversary-w600.jpg" alt="" width="300" height="200" loading="lazy" style="object-position:70% 40%"><span>My Boyfriend<br>&#10084;&#65039;</span></button>
+          <button type="button" class="sgz-o" data-v="Someone Special ❤️"><i>&#10084;&#65039;</i>Someone Special</button>
+          <button type="button" class="sgz-o" data-v="My Best Friend 🤝"><i>&#129309;</i>My Best Friend</button>
+          <button type="button" class="sgz-o" data-v="My Business / Shop 🏪"><i>&#127978;</i>My Business / Shop</button>
+          <button type="button" class="sgz-o sgz-more" data-more>More <small>&#9662;</small></button>
+          <div class="sgz-extra" hidden>
+            <button type="button" class="sgz-o" data-v="My Mom 👩"><i>&#128105;</i>My Mom</button>
+            <button type="button" class="sgz-o" data-v="My Dad 👨"><i>&#128104;</i>My Dad</button>
+            <button type="button" class="sgz-o" data-v="My Daughter 👧"><i>&#128103;</i>My Daughter</button>
+            <button type="button" class="sgz-o" data-v="My Son 👦"><i>&#128102;</i>My Son</button>
+            <button type="button" class="sgz-o" data-v="My Sister 👧"><i>&#128103;</i>My Sister</button>
+            <button type="button" class="sgz-o" data-v="My Brother 👦"><i>&#128102;</i>My Brother</button>
+            <button type="button" class="sgz-o" data-v="My Fiancé / Fiancée 💖"><i>&#128150;</i>My Fianc&eacute; / Fianc&eacute;e</button>
+            <button type="button" class="sgz-o" data-v="My Crush 😍"><i>&#128525;</i>My Crush</button>
+            <button type="button" class="sgz-o" data-v="My Teacher 👩‍🏫"><i>&#128105;&#8205;&#127979;</i>My Teacher</button>
+            <button type="button" class="sgz-o" data-v="My Boss 💼"><i>&#128188;</i>My Boss</button>
+            <button type="button" class="sgz-o" data-v="Other ✨"><i>&#10024;</i>Someone else</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. their name -->
+      <section class="sgz-s" data-step="name">
+        <div class="sgz-bot"><i aria-hidden="true">&#9835;</i><div><b data-t>Aww, for your {rel}! &#128157;</b><p data-t>What is {her} name? We will sing it in the song &#127908;</p></div></div>
+        <input class="sgz-in" id="sgzName" type="text" maxlength="30" placeholder="e.g. Priya, Rahul, Jaan, Mumma&hellip;" autocomplete="off" autocapitalize="words" enterkeyhint="next">
+        <p class="sgz-err" data-err="name">Please write their name &#128071;</p>
+        <button type="button" class="sgz-go" data-next="name">Next &rarr;</button>
+      </section>
+
+      <!-- 3. occasion -->
+      <section class="sgz-s" data-step="occ">
+        <div class="sgz-bot"><i aria-hidden="true">&#9835;</i><div><b data-t>{Name}, what a lovely name! &#128525;</b><p>What is the occasion?</p></div></div>
+        <div class="sgz-grid">
+          <button type="button" class="sgz-o" data-v="Birthday 🎂"><i>&#127874;</i>Birthday</button>
+          <button type="button" class="sgz-o" data-v="Impress😍"><i>&#128525;</i>Impress</button>
+          <button type="button" class="sgz-o" data-v="Just Because ✨"><i>&#10024;</i>Just Because</button>
+          <button type="button" class="sgz-o" data-v="Apology 🙏"><i>&#128591;</i>Apology</button>
+          <button type="button" class="sgz-o" data-v="Anniversary 💖"><i>&#128150;</i>Anniversary</button>
+          <button type="button" class="sgz-o" data-v="Proposal 💍"><i>&#128141;</i>Proposal</button>
+          <button type="button" class="sgz-o sgz-more" data-more>More <small>&#9662;</small></button>
+          <div class="sgz-extra" hidden>
+            <button type="button" class="sgz-o" data-v="Wedding 👰"><i>&#128112;</i>Wedding</button>
+            <button type="button" class="sgz-o" data-v="Valentine's Day ❤️"><i>&#10084;&#65039;</i>Valentine&rsquo;s Day</button>
+            <button type="button" class="sgz-o" data-v="Karwa Chauth👰"><i>&#129684;</i>Karwa Chauth</button>
+            <button type="button" class="sgz-o" data-v="Raksha Bandhan💌"><i>&#128140;</i>Raksha Bandhan</button>
+            <button type="button" class="sgz-o" data-v="Bhai Dooj 👫"><i>&#128107;</i>Bhai Dooj</button>
+            <button type="button" class="sgz-o" data-v="Diwali Wishes🪔"><i>&#129684;</i>Diwali Wishes</button>
+            <button type="button" class="sgz-o" data-v="Friendship 🤝"><i>&#129309;</i>Friendship</button>
+            <button type="button" class="sgz-o" data-v="Graduation 🎓"><i>&#127891;</i>Graduation</button>
+            <button type="button" class="sgz-o" data-v="Farewell 👋"><i>&#128075;</i>Farewell</button>
+            <button type="button" class="sgz-o" data-v="Mother's Day 🌸"><i>&#127800;</i>Mother&rsquo;s Day</button>
+            <button type="button" class="sgz-o" data-v="Father's Day 👔"><i>&#128084;</i>Father&rsquo;s Day</button>
+            <button type="button" class="sgz-o" data-v="Others"><i>&#127881;</i>Something else</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. their story -->
+      <section class="sgz-s" data-step="story">
+        <div class="sgz-bot"><i aria-hidden="true">&#9835;</i><div><b data-t>{A} {occasion} song for {Name}! {She} {is} going to love this &#129395;</b><p data-t>Anything special about {Name}? Memories, nicknames, inside jokes. We will add them in the song. Nothing to add? Just tap Skip.</p></div></div>
+        <div class="sgz-chips">
+          <button type="button" data-chip="How we met / how it started: ">&#128145; How it started</button>
+          <button type="button" data-chip="Their favourite things: ">&#11088; Their favourites</button>
+          <button type="button" data-chip="Our inside jokes / nicknames: ">&#128514; Inside jokes</button>
+          <button type="button" data-chip="Things I never said: ">&#128140; Unsaid feelings</button>
+        </div>
+        <textarea class="sgz-in sgz-ta" id="sgzStory" rows="4" maxlength="2500" placeholder="e.g. We met in college in 2019. She steals my fries, calls me &lsquo;Bunny&rsquo;, loves chai and long drives&hellip;"></textarea>
+        <p class="sgz-hint">&#9997;&#65039; Write in <b>Hindi, Hinglish or English</b> &mdash; whatever feels natural. Names, places, habits and inside jokes make the best songs.</p>
+        <button type="button" class="sgz-go" data-next="story"><span class="sgz-add">Add to song &#10024; &rarr;</span><span class="sgz-skip">Skip &rarr;</span></button>
+      </section>
+
+      <!-- 5. how it should sound -->
+      <section class="sgz-s" data-step="sound">
+        <div class="sgz-bot"><i aria-hidden="true">&#9835;</i><div><b class="sgz-if-story">Beautiful! This will make it so personal &#10024;</b><b class="sgz-if-nostory">No problem! We will make it beautiful &#10024;</b><p data-t>How should {Name}&rsquo;s song sound?</p></div></div>
+        <label class="sgz-l" for="sgzLang">What language should your song be in?&#127757; <em>*</em></label>
+        <select class="sgz-in sgz-sel" id="sgzLang">
+          <option>Hinglish 💛</option><option>Hindi 🇮🇳</option><option>English 🇬🇧</option><option>Punjabi 🎵</option><option>Marathi 🌸</option><option>Gujarati 🪔</option><option>Bengali 🎶</option><option>Tamil 🎼</option><option>Telugu 🎤</option><option>Kannada 🎧</option><option>Malayalam 🌴</option><option>Odia 🌺</option><option>Assamese 🍃</option><option>Bhojpuri 🎙️</option><option>Haryanvi 🤠</option><option>Rajasthani 🏜️</option><option>Urdu ✨</option><option>Nepali</option>
+        </select>
+        <label class="sgz-l" for="sgzMood">How should your song feel?&#127926;</label>
+        <select class="sgz-in sgz-sel" id="sgzMood">
+          <option value="">Choose a mood..</option>
+          <option>Romantic ❤️</option><option>Emotional 🥹</option><option>Cute 🥰</option><option>Happy 😊</option><option>Sad 💔</option><option>Bollywood 🎬</option><option>Lo-fi 🌙</option><option>Acoustic 🎸</option><option>Party 🎉</option><option>Sufi ✨</option><option>Soulful 🎼</option><option>Upbeat ⚡</option><option>Surprise me🎁</option><option>No Preference 🤍</option>
+        </select>
+        <p class="sgz-l">&#127908; Singer&rsquo;s voice <em>*</em></p>
+        <div class="sgz-voice" id="sgzVoice">
+          <button type="button" data-voice="Male 👨">&#128104; Male voice</button>
+          <button type="button" data-voice="Female 👩">&#128105; Female voice</button>
+        </div>
+        <button type="button" class="sgz-extra-btn" id="sgzMoreBtn"><b>+</b><span><strong>Name pronunciation or a special line</strong> (optional)</span></button>
+        <div class="sgz-opt" id="sgzOpt" hidden>
+          <label class="sgz-l" for="sgzSay">How should we pronounce the name? &#128483;&#65039;</label>
+          <input class="sgz-in" id="sgzSay" type="text" maxlength="60" placeholder="e.g. Priya (PREE-ya), Aarav (AA-rav)" autocomplete="off">
+          <label class="sgz-l" for="sgzLine">A special line to add in the song</label>
+          <input class="sgz-in" id="sgzLine" type="text" maxlength="200" placeholder="e.g. Tum meri chai ki pehli chuski ho" autocomplete="off">
+        </div>
+        <button type="button" class="sgz-go" data-next="sound">Looks perfect &rarr;</button>
+      </section>
+
+      <!-- 6. where to send it -->
+      <section class="sgz-s" data-step="contact">
+        <div class="sgz-bot"><i aria-hidden="true">&#9835;</i><div><b>Almost done! &#127926;</b><p data-t>Where should we send {Name}&rsquo;s song? You will get it on WhatsApp in 30 minutes.</p></div></div>
+        <label class="sgz-l" for="sgzYour">Your name <em>*</em></label>
+        <div class="sgz-ic"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3.2"/><path d="M5.8 18.6c1.4-2.3 3.6-3.4 6.2-3.4s4.8 1.1 6.2 3.4"/></svg></i><input class="sgz-in" id="sgzYour" type="text" maxlength="60" placeholder="Aapka naam" autocomplete="name" autocapitalize="words"></div>
+        <p class="sgz-err" data-err="your">Please write your name</p>
+        <label class="sgz-l" for="sgzPhone">Whatsapp Number <em>*</em></label>
+        <div class="sgz-ic"><i><svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.6l-.6.7c-.1.2-.2.4 0 .6.4.7 1 1.4 1.6 1.9.6.5 1.2.8 1.6 1 .2.1.4 0 .6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.4 0 .3 0 1.1-.5 1.6-.5.6-1.4.9-2 .9-.9 0-2.4-.4-4.2-2-2-1.8-2.8-3.6-3-4.3-.2-.9.1-1.8.3-2.1z"/></svg></i><input class="sgz-in" id="sgzPhone" type="tel" inputmode="numeric" maxlength="14" placeholder="Enter Your Whatsapp Number" autocomplete="tel-national"></div>
+        <p class="sgz-err" data-err="phone">Please enter a valid 10-digit WhatsApp number</p>
+        <label class="sgz-l" for="sgzEmail">Email <em>*</em></label>
+        <div class="sgz-ic"><i><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></i><input class="sgz-in" id="sgzEmail" type="email" inputmode="email" maxlength="120" placeholder="Enter Your Email" autocomplete="email"></div>
+        <p class="sgz-err" data-err="email">Please enter a valid email</p>
+        <button type="button" class="sgz-go" data-next="contact">Almost there &rarr;</button>
+      </section>
+
+      <!-- 7. pay -->
+      <section class="sgz-s" data-step="pay">
+        <div class="sgz-bot"><i aria-hidden="true">&#9835;</i><div><b data-t>{Name}&rsquo;s song is almost ready! &#127881;</b><p>Just one last step.</p></div></div>
+        <div class="sgz-card2">
+          <i aria-hidden="true">&#127925;</i>
+          <div><b data-t>Song for {name}</b><small id="sgzCardS"></small></div>
+        </div>
+        <div class="sgz-paynote">
+          <b data-t>&#9200; Pay now and {Name}&rsquo;s song reaches your WhatsApp by {eta}</b>
+          <small id="sgzHot2" data-t>&#128293; {n} songs ordered in the last hour</small>
+        </div>
+        <label class="sgz-l" for="sgzPin">PIN code <span>(for billing)</span> <em>*</em></label>
+        <div class="sgz-ic"><i><svg viewBox="0 0 24 24"><path d="M12 21.5s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10.5" r="2.3"/></svg></i><input class="sgz-in" id="sgzPin" type="text" inputmode="numeric" maxlength="6" placeholder="Your PIN code (for billing)" autocomplete="postal-code"></div>
+        <p class="sgz-err" data-err="pin">Please enter your 6-digit PIN code</p>
+        <label class="sgz-l" for="sgzState">State <em>*</em></label>
+        <select class="sgz-in sgz-sel" id="sgzState">
+          <option value="">Select your state</option>
+          <option>Andaman and Nicobar Islands</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu and Kashmir</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Ladakh</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Puducherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option>
+        </select>
+        <p class="sgz-err" data-err="state">Please select your state</p>
+        <button type="button" class="sgz-coupon-btn" id="sgzCouponBtn">&#127991;&#65039; Have a coupon code?</button>
+        <div class="sgz-coupon" id="sgzCoupon" hidden>
+          <input class="sgz-in" id="sgzCode" type="text" maxlength="40" placeholder="Enter your code (optional)" autocomplete="off" autocapitalize="characters">
+          <button type="button" id="sgzApply">Apply</button>
+        </div>
+        <p class="sgz-msg" id="sgzCouponMsg"></p>
+        <p class="sgz-err sgz-payerr" id="sgzPayErr"></p>
+        <button type="button" class="sgz-go sgz-pay" id="sgzPay">
+          <span class="sgz-pay1" data-t>{name} ka gaana &middot; {price} &rarr;</span>
+          <small>&#9889; Ready in 30 mins &middot; &#128274; Secure</small>
+        </button>
+        <div class="sgz-paym"><span>UPI</span><span>GPay</span><span>PhonePe</span><span>Cards</span><span>Netbanking</span></div>
+        <div class="sgz-trust">
+          <span>&#9989; Name wrong? <b>Fixed free</b></span>
+          <span>&#128274; <b>Secure</b> payment</span>
+          <span>&#9889; On WhatsApp in <b>30 min</b></span>
+        </div>
+        <p class="sgz-rvh">&#128172; What our customers say</p>
+        <div class="sgz-rv">
+          <p>&ldquo;When the lyrics mentioned our first meeting... she immediately looked at me &#128557;&rdquo;<small>&mdash; Divya Verma</small></p>
+          <p>&ldquo;Honestly I bought this gift for him... but I was the one who got emotional &#128557;&#128514;&rdquo;<small>&mdash; Ruchika</small></p>
+          <p>&ldquo;The problem now is she makes me listen to the song every other day &#128514;&#10084;&#65039;&rdquo;<small>&mdash; Mayank Pal</small></p>
+          <p>&ldquo;I normally don&rsquo;t write reviews... but this was genuinely different.&rdquo;<small>&mdash; Vikram Singh</small></p>
+        </div>
+      </section>
+
+      <p class="sgz-live" id="sgzLive" role="status"></p>
+      <p class="sgz-foot">&#128274; 100% safe &middot; &#11088; 45,000+ songs delivered &middot; &#9889; 30 min</p>
+    </div>
+
+    <!-- shown when someone closes the form halfway -->
+    <div class="sgz-exit" id="sgzExit" hidden>
+      <div class="sgz-sheet">
+        <div class="sgz-emo">&#129402;</div>
+        <b data-t>Wait! Your song is {pct}% done</b>
+        <p>Just a few seconds more and it reaches your WhatsApp in 30 minutes.</p>
+        <button type="button" class="sgz-go" id="sgzStay">Complete my order &rarr;</button>
+        <button type="button" class="sgz-leave" id="sgzLeave">Go to product page</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- @script 01.js -->
