@@ -123,6 +123,17 @@ async function markPaid(order, payment) {
   return order;
 }
 
+/* Thank-you page address. Value and items let the page send the Meta Pixel / GA "Purchase" event (amounts in rupees). */
+function thankYouUrl(order) {
+  const q = new URLSearchParams({
+    order: order.number,
+    value: (order.total / 100).toFixed(2),
+    currency: 'INR',
+    items: order.items.map((l) => `${l.variantId}:${l.quantity}`).join(','),
+  });
+  return `/pages/thank-you?${q}`;
+}
+
 export const verifyPayment = asyncHandler(async (req, res) => {
   const { orderId, razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body || {};
   const order = await Order.findById(orderId);
@@ -133,7 +144,7 @@ export const verifyPayment = asyncHandler(async (req, res) => {
     throw new ApiError(400, 'Payment could not be verified');
   }
   await markPaid(order, { razorpayPaymentId: razorpay_payment_id, razorpaySignature: razorpay_signature });
-  res.json({ ok: true, number: order.number, redirectUrl: `/pages/thank-you?order=${encodeURIComponent(order.number)}` });
+  res.json({ ok: true, number: order.number, redirectUrl: thankYouUrl(order) });
 });
 
 /* Test mode only (TEST_PAYMENTS=true, never in production): the fake payment window's answer. */
@@ -147,7 +158,7 @@ export const testPay = asyncHandler(async (req, res) => {
     throw new ApiError(402, 'Test payment failed (you chose "Fail payment"). You can try again.');
   }
   await markPaid(order, { razorpayPaymentId: `test_${Date.now()}`, method: 'test' });
-  res.json({ ok: true, number: order.number, redirectUrl: `/pages/thank-you?order=${encodeURIComponent(order.number)}` });
+  res.json({ ok: true, number: order.number, redirectUrl: thankYouUrl(order) });
 });
 
 /* Razorpay → server: marks orders paid even if the customer closed the browser. Needs the raw body. */

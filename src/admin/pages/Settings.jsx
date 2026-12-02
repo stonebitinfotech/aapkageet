@@ -6,6 +6,10 @@ import { api } from '../lib/api';
 const TABS = [['general', 'General'], ['branding', 'Logo & favicon'], ['seo', 'SEO'], ['payments', 'Payments'], ['email', 'Email'], ['social', 'Social'], ['scripts', 'Custom code'], ['checkout', 'Orders']];
 const CODE = { rows: 9, spellCheck: false, autoComplete: 'off', style: { fontFamily: 'ui-monospace, Consolas, monospace', fontSize: 12.5, whiteSpace: 'pre', resize: 'vertical' } };
 
+/* Boxes of Custom code that start the Meta Pixel (fbq('init', …)). */
+const pixelSlots = (code = {}) => [['head', 'Header'], ['bodyStart', 'Body'], ['footer', 'Footer']]
+  .filter(([key]) => /fbq\(\s*['"]init['"]/.test(code[key] || '')).map(([, label]) => label);
+
 export default function Settings() {
   const { toast } = useUi();
   const [s, setS] = useState(null);
@@ -96,6 +100,12 @@ export default function Settings() {
               It is added exactly as written to every page of the website, including checkout and thank-you, but not to this admin panel.
               Include the full <code>&lt;script&gt;…&lt;/script&gt;</code> tags. A broken script can break the site, so test after saving.
             </p>
+            {pixelSlots(g('scripts')).length > 1 && (
+              <p style={{ margin: 0, padding: '10px 12px', borderRadius: 8, background: 'var(--warn-bg)', color: 'var(--warn)' }}>
+                The Meta Pixel code is in more than one box ({pixelSlots(g('scripts')).join(', ')}). Keep it only in <b>Header code</b>:
+                pasted several times, every page view is counted several times and Meta reports the events as duplicated.
+              </p>
+            )}
             {field('scripts', 'head', 'Header code', { ...CODE, multiline: true, placeholder: '<script>…</script>', hint: 'Added at the end of <head>. Use for analytics, Tag Manager, Meta Pixel, meta tags.' })}
             {field('scripts', 'bodyStart', 'Body code', { ...CODE, multiline: true, placeholder: '<noscript>…</noscript>', hint: 'Added right after the opening <body> tag. Use for Tag Manager <noscript> and similar.' })}
             {field('scripts', 'footer', 'Footer code', { ...CODE, multiline: true, placeholder: '<script>…</script>', hint: 'Added just before </body>. Use for chat widgets and scripts that should load last.' })}

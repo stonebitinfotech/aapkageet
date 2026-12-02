@@ -72,8 +72,15 @@ function inject(html, data) {
 }
 
 /* Custom code from Admin → Settings → Custom code (same as server/src/services/site.js injectCustomCode). */
-function injectCode(html, code) {
-  if (!code) return html;
+const sameCode = (a, b) => Boolean(a?.trim()) && a.replace(/\s+/g, '') === String(b ?? '').replace(/\s+/g, '');
+function injectCode(html, input) {
+  if (!input) return html;
+  // a field repeating an earlier one is skipped (same rule as the server)
+  const code = {
+    head: input.head,
+    bodyStart: sameCode(input.bodyStart, input.head) ? '' : input.bodyStart,
+    footer: sameCode(input.footer, input.head) || sameCode(input.footer, input.bodyStart) ? '' : input.footer,
+  };
   let out = html;
   if (code.head?.trim()) {
     const i = out.indexOf('</head>');
