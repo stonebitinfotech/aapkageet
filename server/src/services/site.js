@@ -202,10 +202,16 @@ export async function customCode() {
   return { head: scripts?.head || '', bodyStart: scripts?.bodyStart || '', footer: scripts?.footer || '' };
 }
 
+/* A field that repeats code already in an earlier field is skipped: the same Meta Pixel / GA snippet pasted
+ * in Header, Body and Footer would otherwise run (and count every PageView) two or three times. */
+const sameCode = (a, b) => Boolean(a?.trim()) && a.replace(/\s+/g, '') === String(b ?? '').replace(/\s+/g, '');
+
 export function injectCustomCode(html, code) {
   if (!code) return html;
   let out = html;
-  const { head, bodyStart, footer } = code;
+  const head = code.head;
+  const bodyStart = sameCode(code.bodyStart, head) ? '' : code.bodyStart;
+  const footer = sameCode(code.footer, head) || sameCode(code.footer, code.bodyStart) ? '' : code.footer;
   if (head?.trim()) {
     const i = out.indexOf('</head>');
     if (i !== -1) out = `${out.slice(0, i)}<!-- custom head code -->\n${head}\n${out.slice(i)}`;

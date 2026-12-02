@@ -21,6 +21,15 @@
   function bare(v){ return String(v || '').replace(/^my\s+/i, '').replace(/[\u2190-\u2BFF\uD800-\uDFFF\uFE0F\u200D\u20E3]/g, '').replace(/\s+/g, ' ').trim(); }
   function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
   function word(v){ return bare(v).split(' ')[0]; }
+  // Meta Pixel event for the song (the base code comes from Admin → Settings → Custom code)
+  function pixel(ev, extra){
+    try{
+      if(typeof window.fbq !== 'function') return;
+      var d = { currency: 'INR', content_type: 'product', content_ids: [String(ITEM.variantId)], content_name: ITEM.title, num_items: 1 };
+      for(var k in extra) d[k] = extra[k];
+      window.fbq('track', ev, d);
+    }catch(e){}
+  }
   function rupees(p){ return '₹' + (Math.max(0, p) / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
   function eta(){ return new Date(Date.now() + 30 * 60000).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase(); }
 
@@ -123,7 +132,7 @@
     if(step === 'story') $('sgzStory').value = A.story;
     if(step === 'pay' && !tracked){
       tracked = true;
-      try{ if(window.fbq) window.fbq('track', 'InitiateCheckout', { value: PRICE / 100, currency: 'INR' }); }catch(e){}
+      pixel('InitiateCheckout', { value: PRICE / 100 });
       try{ if(window.gtag) window.gtag('event', 'begin_checkout', { value: PRICE / 100, currency: 'INR' }); }catch(e){}
     }
   }
@@ -271,6 +280,7 @@
     A.pin = pin.value; A.state = st.value;
     if(!window.sgCheckout){ perr.textContent = 'Payment is not available right now. Please refresh the page and try again.'; perr.classList.add('on'); return; }
     busy = true; this.classList.add('busy'); perr.classList.remove('on');
+    pixel('AddPaymentInfo', { value: (PRICE - A.off) / 100 });
     var parts = A.your.split(' ');
     var details = [[LABEL.rel, A.rel], [LABEL.name, A.name], [LABEL.say, A.say], [LABEL.occ, A.occ], [LABEL.story, A.story], [LABEL.lang, A.lang],
       [LABEL.mood, A.mood], [LABEL.voice, A.voice], [LABEL.line, A.line]]

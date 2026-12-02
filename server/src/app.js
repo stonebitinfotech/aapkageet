@@ -17,7 +17,13 @@ export function createApp() {
   const app = express();
   app.set('trust proxy', 1); // behind Nginx on the VPS
 
-  app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
+  app.use(helmet({
+    contentSecurityPolicy: false,
+    crossOriginEmbedderPolicy: false,
+    // helmet's default "no-referrer" hides the page address from Meta Pixel / Google Analytics requests and
+    // blanks document.referrer between our own pages; this is the browsers' own default instead
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+  }));
   app.use(cors({ origin: [env.siteUrl, ...env.corsOrigins], credentials: true }));
   app.use(compression());
   app.use(morgan(env.isProduction ? 'combined' : 'dev'));

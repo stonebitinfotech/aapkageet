@@ -1,6 +1,24 @@
 import { createRoot } from 'react-dom/client';
 import SiteChrome from '../../components/site/SiteChrome';
 import { siteData } from '../../lib/siteData';
+import { trackOnce } from '../../lib/metaPixel';
+
+/* Meta Pixel "Purchase": once per order (eventID = order number, so Meta can also de-duplicate it). */
+function trackPurchase() {
+  const q = new URLSearchParams(window.location.search);
+  const order = q.get('order');
+  const value = parseFloat(q.get('value'));
+  if (!order || !(value > 0)) return; // only after a real payment (the server adds these to the address)
+  const lines = (q.get('items') || '').split(',').filter(Boolean).map((l) => l.split(':'));
+  trackOnce(`purchase:${order}`, 'Purchase', {
+    value,
+    currency: q.get('currency') || 'INR',
+    content_type: 'product',
+    content_ids: lines.map(([id]) => id),
+    contents: lines.map(([id, qty]) => ({ id, quantity: Number(qty) || 1 })),
+    num_items: lines.reduce((n, [, qty]) => n + (Number(qty) || 1), 0) || 1,
+  }, `purchase-${order}`);
+}
 
 function ThankYou() {
   const order = new URLSearchParams(window.location.search).get('order');
@@ -18,3 +36,4 @@ function ThankYou() {
 }
 
 createRoot(document.getElementById('root')).render(<SiteChrome><ThankYou /></SiteChrome>);
+trackPurchase();

@@ -45,7 +45,11 @@ router.get('/sitemap.xml', asyncHandler(async (_req, res) => res.type('applicati
 router.get(/.*/, asyncHandler(async (req, res, next) => {
   if (!req.accepts('html') || /^\/(api|uploads|assets|bundle)\//.test(req.path) || path.extname(req.path)) return next();
   const resolved = await resolvePath(req.originalUrl, req.query);
-  if (resolved.redirect) return res.redirect(301, resolved.redirect);
+  if (resolved.redirect) {
+    // keep the query (fbclid, utm_*, gclid…): ad clicks that land on an old address must still be attributed
+    const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
+    return res.redirect(301, resolved.redirect.includes('?') || !query ? resolved.redirect : resolved.redirect + query);
+  }
   const html = readPage(resolved.pageId);
   res.status(resolved.status || 200).set('Cache-Control', 'no-cache').type('html');
   if (resolved.pageId === 'admin') return res.send(html); // custom code never runs in the admin panel

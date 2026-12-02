@@ -7,6 +7,7 @@ import { siteData, brandHtml } from './siteData';
 import { installStorefront, enhancePage } from '../storefront';
 import { addWhatsAppButton } from '../components/site/whatsappButton';
 import { applyProductPrice } from './productPrice';
+import { trackViewContent } from './metaPixel';
 
 /* Section edits and branding from the admin panel (see lib/siteData.js). */
 function withSiteData(nodes) {
@@ -39,4 +40,5 @@ export function boot(page) {
 
   enhancePage();
   addWhatsAppButton();
+  trackViewContent(siteData?.product); // only on product pages (the song page is the home page)
 }

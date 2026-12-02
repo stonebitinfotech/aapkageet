@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import PoliciesDialog from './components/PoliciesDialog';
 import { TextField, SelectField } from './components/Field';
 import { LineItems, DiscountForm, TotalRow } from './components/OrderSummary';
@@ -11,6 +11,7 @@ import { clearCart } from '../../storefront/cart';
 import countries from './data/countries.json';
 import indianStates from './data/indian-states.json';
 import { PAYMENT_PROVIDER, LOGO } from './config';
+import { track } from '../../lib/metaPixel';
 
 const EMPTY_ADDRESS = { country: 'IN', firstName: '', lastName: '', address: '', city: '', state: 'GJ', pin: '' };
 
@@ -56,6 +57,18 @@ export default function CheckoutPage() {
   const total = Math.max(0, subtotal - (discount?.amount || 0));
   const itemCount = items.reduce((sum, i) => sum + i.quantity, 0);
   const setField = (name) => (value) => setAddress((a) => ({ ...a, [name]: value }));
+  // Meta Pixel: the customer reached checkout with these items (once per page load)
+  useEffect(() => {
+    if (!items.length) return;
+    track('InitiateCheckout', {
+      value: subtotal / 100,
+      currency: 'INR',
+      content_type: 'product',
+      content_ids: items.map((i) => i.variantId),
+      num_items: itemCount,
+    });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   const apiItems = items.map(({ variantId, productId, title, quantity, price }) => ({ variantId, productId, title, quantity, price }));
 
   async function applyDiscount(code) {
