@@ -57,6 +57,12 @@ const settingSchema = new mongoose.Schema(
       bodyStart: { type: String, default: '' }, // right after <body>
       footer: { type: String, default: '' }, // just before </body>
     },
+    /* Meta ads: Conversions API (services/metaCapi.js) */
+    tracking: {
+      metaPixelId: String, // empty = taken from the Pixel code in Custom code
+      metaCapiToken: String, // encrypted
+      metaTestEventCode: String, // only while testing (Events Manager → Test events); empty for real sales
+    },
     checkout: {
       orderPrefix: { type: String, default: 'AG' },
       nextOrderNumber: { type: Number, default: 1001 },

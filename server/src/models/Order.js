@@ -29,6 +29,15 @@ const orderSchema = new mongoose.Schema(
     details: [{ _id: false, label: String, value: String }],
     notes: String,
     source: { type: String, default: 'checkout' },
+    // which ad / website the customer came from (services/attribution.js); empty = came directly or before tracking
+    attribution: {
+      source: String, medium: String, campaign: String, term: String, content: String,
+      campaignId: String, adsetId: String, adId: String, fbclid: String, gclid: String,
+      landingPage: String, referrer: String, clickedAt: Date,
+    },
+    // for Meta's Conversions API (services/metaCapi.js): browser ids at order time; not shown in the admin
+    tracking: { fbp: String, fbc: String, ip: String, userAgent: String },
+    metaCapi: { sentAt: Date, error: String },
   },
   { timestamps: true },
 );

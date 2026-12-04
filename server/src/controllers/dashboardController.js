@@ -32,6 +32,16 @@ export const dashboard = asyncHandler(async (req, res) => {
     Activity.find().sort({ createdAt: -1 }).limit(8).lean(),
   ]);
 
+  // paid orders per ad (Meta "URL parameters": source / campaign / ad set / ad); no tags = direct or older orders
+  const byAd = await Order.aggregate([
+    { $match: { status: { $in: PAID }, createdAt: { $gte: since } } },
+    { $group: {
+      _id: { source: '$attribution.source', medium: '$attribution.medium', campaign: '$attribution.campaign', adset: '$attribution.term', ad: '$attribution.content', adId: '$attribution.adId' },
+      orders: { $sum: 1 }, revenue: { $sum: '$total' },
+    } },
+    { $sort: { revenue: -1 } }, { $limit: 25 },
+  ]);
+
   res.json({
     days,
     revenue: revenue[0]?.total || 0,
@@ -40,6 +50,7 @@ export const dashboard = asyncHandler(async (req, res) => {
     ordersByStatus: Object.fromEntries(ordersByStatus.map((s) => [s._id, s.count])),
     daily,
     topProducts,
+    byAd: byAd.map(({ _id, ...n }) => ({ ..._id, ...n })),
     newEnquiries,
     totals: { orders: totals[0], products: totals[1], news: totals[2], enquiries: totals[3] },
     recentOrders,

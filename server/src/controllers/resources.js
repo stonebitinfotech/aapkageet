@@ -42,9 +42,10 @@ export const news = crud(News, {
 export const orders = crud(Order, {
   entity: 'order',
   fields: ['status', 'notes'],
-  search: ['number', 'email', 'phone', 'billingAddress.firstName', 'billingAddress.lastName', 'payment.razorpayPaymentId', 'details.value'],
+  search: ['number', 'email', 'phone', 'billingAddress.firstName', 'billingAddress.lastName', 'payment.razorpayPaymentId', 'details.value', 'attribution.campaign', 'attribution.term', 'attribution.content'],
   sortable: ['number', 'total', 'status', 'createdAt'],
   filters: ['status', 'source'],
+  select: '-tracking', // browser ids / IP are only for Meta's Conversions API
   label: (o) => o.number,
 });
 

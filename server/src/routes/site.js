@@ -5,6 +5,7 @@ import { env } from '../config/env.js';
 import { asyncHandler } from '../utils/http.js';
 import { resolvePath, siteData, injectHtml, sitemap, customCode, injectCustomCode } from '../services/site.js';
 import { getSettings } from '../models/Setting.js';
+import { rememberSource } from '../services/attribution.js';
 
 /*
  * Production: serves the website's pages with their database content
@@ -44,6 +45,7 @@ router.get('/sitemap.xml', asyncHandler(async (_req, res) => res.type('applicati
 
 router.get(/.*/, asyncHandler(async (req, res, next) => {
   if (!req.accepts('html') || /^\/(api|uploads|assets|bundle)\//.test(req.path) || path.extname(req.path)) return next();
+  rememberSource(req, res); // ad click (utm_*, fbclid…) → cookie, copied onto the order later
   const resolved = await resolvePath(req.originalUrl, req.query);
   if (resolved.redirect) {
     // keep the query (fbclid, utm_*, gclid…): ad clicks that land on an old address must still be attributed

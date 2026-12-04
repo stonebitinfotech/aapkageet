@@ -28,3 +28,15 @@ const TONE = {
 };
 export const tone = (status) => TONE[String(status)] ?? '';
 export const titleCase = (s) => String(s ?? '').replace(/^./, (c) => c.toUpperCase());
+
+/* Where an order came from (order.attribution, filled from the ad link's URL parameters). */
+export function sourceName(source) {
+  const s = String(source || '').toLowerCase();
+  if (!s) return '';
+  if (s === 'fb' || s.includes('facebook')) return 'Facebook';
+  if (s === 'ig' || s.includes('instagram')) return 'Instagram';
+  if (s === 'msg' || s.includes('messenger')) return 'Messenger';
+  if (s === 'an') return 'Audience Network';
+  return source;
+}
+export const isPaidAd = (a) => Boolean(a && (a.adId || a.fbclid || a.gclid || /paid|cpc|ads?$/i.test(a.medium || '')));

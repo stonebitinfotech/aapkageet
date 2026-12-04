@@ -1,19 +1,25 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ImageField } from '../components/Media';
 import { Card, Input, PageHeader, Select, Tabs, Toggle, useUi } from '../components/ui';
 import { api } from '../lib/api';
 
-const TABS = [['general', 'General'], ['branding', 'Logo & favicon'], ['seo', 'SEO'], ['payments', 'Payments'], ['email', 'Email'], ['social', 'Social'], ['scripts', 'Custom code'], ['checkout', 'Orders']];
+const TABS = [['general', 'General'], ['branding', 'Logo & favicon'], ['seo', 'SEO'], ['payments', 'Payments'], ['email', 'Email'], ['social', 'Social'], ['scripts', 'Custom code'], ['tracking', 'Ads tracking'], ['checkout', 'Orders']];
 const CODE = { rows: 9, spellCheck: false, autoComplete: 'off', style: { fontFamily: 'ui-monospace, Consolas, monospace', fontSize: 12.5, whiteSpace: 'pre', resize: 'vertical' } };
 
 /* Boxes of Custom code that start the Meta Pixel (fbq('init', …)). */
 const pixelSlots = (code = {}) => [['head', 'Header'], ['bodyStart', 'Body'], ['footer', 'Footer']]
   .filter(([key]) => /fbq\(\s*['"]init['"]/.test(code[key] || '')).map(([, label]) => label);
+const pixelInCode = (code = {}) => [code.head, code.bodyStart, code.footer].join(' ').match(/fbq\(\s*['"]init['"]\s*,\s*['"](\d+)['"]/)?.[1] || '';
+
+/* Pasted in Ads Manager → each ad → Tracking → URL parameters: Meta fills in the names, the site saves them on the order. */
+const URL_PARAMS = 'utm_source={{site_source_name}}&utm_medium=paid&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}&utm_id={{campaign.id}}&ad_id={{ad.id}}&adset_id={{adset.id}}';
 
 export default function Settings() {
   const { toast } = useUi();
   const [s, setS] = useState(null);
-  const [tab, setTab] = useState('general');
+  const [params] = useSearchParams();
+  const [tab, setTab] = useState(TABS.some(([k]) => k === params.get('tab')) ? params.get('tab') : 'general');
   const [saving, setSaving] = useState(false);
   const [testTo, setTestTo] = useState('');
   useEffect(() => { api('/settings').then(setS); }, []);
@@ -26,6 +32,9 @@ export default function Settings() {
   async function save() {
     setSaving(true);
     try { setS(await api('/settings', { method: 'PUT', body: { [tab]: s[tab] } })); toast('Settings saved'); } catch (e) { toast(e.message, 'error'); } finally { setSaving(false); }
+  }
+  async function testMeta() {
+    try { const r = await api('/settings/test-meta', { method: 'POST' }); toast(`Test event sent to Pixel ${r.pixel}: check Events Manager → Test events`); } catch (e) { toast(e.message, 'error'); }
   }
   async function testEmail() {
     try { await api('/settings/test-email', { method: 'POST', body: { to: testTo } }); toast('Test email sent'); } catch (e) { toast(e.message, 'error'); }
@@ -110,6 +119,34 @@ export default function Settings() {
             {field('scripts', 'bodyStart', 'Body code', { ...CODE, multiline: true, placeholder: '<noscript>…</noscript>', hint: 'Added right after the opening <body> tag. Use for Tag Manager <noscript> and similar.' })}
             {field('scripts', 'footer', 'Footer code', { ...CODE, multiline: true, placeholder: '<script>…</script>', hint: 'Added just before </body>. Use for chat widgets and scripts that should load last.' })}
           </div></Card>
+        )}
+        {tab === 'tracking' && (
+          <div className="ad-stack">
+            <Card title="1. Tag your ads (see which ad brought each order)"><div className="ad-form">
+              <p className="faint" style={{ margin: 0 }}>
+                In Meta Ads Manager open each ad → <b>Destination / Tracking</b> → <b>URL parameters</b> → paste the line below
+                (or select all ads at once and edit them together). Meta fills in the campaign, ad set and ad names when someone clicks.
+                Every new order then shows its ad under <b>Orders → Ad / came from</b>, and the dashboard shows <b>Sales by ad</b>.
+                Orders made before this was set up have no ad saved.
+              </p>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+                <code style={{ flex: 1, padding: '10px 12px', borderRadius: 8, background: 'var(--bg, #f6f1f3)', fontSize: 12, wordBreak: 'break-all' }}>{URL_PARAMS}</code>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => navigator.clipboard?.writeText(URL_PARAMS).then(() => toast('Copied'))}>Copy</button>
+              </div>
+              <p className="faint" style={{ margin: 0 }}>In the same <b>Tracking</b> section also tick <b>Website events</b> and choose your Pixel: without it, Ads Manager cannot count purchases for that ad.</p>
+            </div></Card>
+            <Card title="2. Meta Conversions API (so Meta counts every sale)"><div className="ad-form">
+              <p className="faint" style={{ margin: 0 }}>
+                The Pixel in the browser misses many sales (ad blockers, iPhones, customers who close the page right after paying).
+                With these filled in, the server also tells Meta about every paid order. Both use the same event id, so Meta counts each sale once.
+                Get the token in <b>Events Manager → your Pixel → Settings → Conversions API → Generate access token</b>.
+              </p>
+              {field('tracking', 'metaPixelId', 'Pixel ID', { placeholder: pixelInCode(g('scripts')) || '1234567890', hint: pixelInCode(g('scripts')) ? `Leave empty to use the Pixel in Custom code (${pixelInCode(g('scripts'))}).` : 'Events Manager → Data sources → your Pixel.' })}
+              {field('tracking', 'metaCapiToken', 'Conversions API access token', { type: 'password', autoComplete: 'off', hint: 'Stored encrypted. Shown masked once saved.' })}
+              {field('tracking', 'metaTestEventCode', 'Test event code (only while testing)', { placeholder: 'TEST12345', hint: 'From Events Manager → Test events. Empty it after testing: while set, sales show only in Test events and are not counted for your ads.' })}
+              <div><button type="button" className="btn btn-ghost" onClick={testMeta}>Send test event</button> <span className="faint">Save first. Needs a test event code.</span></div>
+            </div></Card>
+          </div>
         )}
         {tab === 'checkout' && (
           <Card><div className="ad-form">

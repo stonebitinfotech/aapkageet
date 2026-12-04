@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
-import { rupees, timeAgo, titleCase } from '../lib/format';
+import { rupees, timeAgo, titleCase, sourceName, isPaidAd } from '../lib/format';
 import { Badge, Card, Empty, PageHeader } from '../components/ui';
 
 /* Daily revenue: one series → thin bars in the brand colour, recessive grid, hover tooltip, table view. */
@@ -65,6 +65,36 @@ function RevenueChart({ daily, days }) {
   );
 }
 
+/* Paid orders per ad (from the ad links' URL parameters, see Settings → Ads tracking). */
+function SalesByAd({ rows }) {
+  if (!rows.length) return <Empty title="No sales in this period" />;
+  const total = rows.reduce((s, r) => s + r.revenue, 0) || 1;
+  return (
+    <div className="ad-table-wrap">
+      <table className="ad-table">
+        <thead><tr><th>Ad</th><th>Campaign › Ad set</th><th className="num">Orders</th><th className="num">Revenue</th></tr></thead>
+        <tbody>
+          {rows.map((r, n) => {
+            const tagged = r.source || r.campaign || r.ad;
+            return (
+              <tr key={n}>
+                <td>
+                  {tagged ? <>{isPaidAd({ medium: r.medium, adId: r.adId }) && <span className="ad-tag">Ad</span>} <b>{r.ad || sourceName(r.source)}</b>
+                    <div className="faint">{sourceName(r.source)}{r.adId ? ` · id ${r.adId}` : ''}</div></>
+                    : <span className="muted">Direct / not tagged</span>}
+                </td>
+                <td>{[r.campaign, r.adset].filter(Boolean).join(' › ') || <span className="faint">—</span>}</td>
+                <td className="num">{r.orders}</td>
+                <td className="num"><b>{rupees(r.revenue)}</b><div className="faint">{Math.round((r.revenue / total) * 100)}%</div></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default function Dashboard() {
   const [days, setDays] = useState(30);
   const [d, setD] = useState(null);
@@ -88,6 +118,9 @@ export default function Dashboard() {
       <div className="ad-grid ad-grid-2">
         <div className="ad-stack">
           <Card title="Revenue per day" pad={false}>{d ? <RevenueChart daily={d.daily} days={days} /> : <div className="ad-card-pad"><div className="ad-skel" style={{ height: 200 }} /></div>}</Card>
+          <Card title="Sales by ad" actions={<Link to="/admin/settings?tab=tracking">Set up →</Link>} pad={false}>
+            {d ? <SalesByAd rows={d.byAd || []} /> : <div className="ad-card-pad"><div className="ad-skel" style={{ height: 120 }} /></div>}
+          </Card>
           <Card title="Latest orders" actions={<Link to="/admin/orders">All orders →</Link>} pad={false}>
             {d?.recentOrders.length ? (
               <ul className="ad-list">{d.recentOrders.map((o) => (

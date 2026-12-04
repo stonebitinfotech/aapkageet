@@ -47,6 +47,7 @@ mountCrud(router, '/discounts', r.discounts);
 router.get('/settings', adminOnly, settings.getAdminSettings);
 router.put('/settings', adminOnly, settings.updateSettings);
 router.post('/settings/test-email', adminOnly, settings.sendTestEmail);
+router.post('/settings/test-meta', adminOnly, settings.sendMetaTestEvent);
 router.use('/users', adminOnly);
 mountCrud(router, '/users', r.users);
 mountCrud(router, '/activity', r.activity, { only: ['list'] });

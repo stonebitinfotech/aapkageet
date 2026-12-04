@@ -3,14 +3,19 @@ import { logActivity } from '../models/Activity.js';
 import { encrypt, mask, decrypt } from '../utils/secrets.js';
 import { asyncHandler } from '../utils/http.js';
 import { testMail } from '../services/mailer.js';
+import { sendTestEvent } from '../services/metaCapi.js';
+import { ApiError } from '../utils/http.js';
 
-const SECRET_FIELDS = [['payments', 'razorpayKeySecret'], ['payments', 'razorpayWebhookSecret'], ['email', 'password']];
-const GROUPS = ['general', 'branding', 'seo', 'social', 'payments', 'email', 'scripts', 'checkout'];
+const SECRET_FIELDS = [['payments', 'razorpayKeySecret'], ['payments', 'razorpayWebhookSecret'], ['email', 'password'], ['tracking', 'metaCapiToken']];
+const GROUPS = ['general', 'branding', 'seo', 'social', 'payments', 'email', 'scripts', 'tracking', 'checkout'];
 
 /* Settings for the admin panel: secrets shown masked, never sent back in full. */
 function forAdmin(doc) {
   const out = doc.toObject();
-  for (const [group, field] of SECRET_FIELDS) out[group][field] = mask(decrypt(out[group][field]));
+  for (const [group, field] of SECRET_FIELDS) {
+    out[group] = out[group] || {}; // a group added after the settings were first saved
+    out[group][field] = mask(decrypt(out[group][field]));
+  }
   return out;
 }
 
@@ -39,6 +44,11 @@ export const updateSettings = asyncHandler(async (req, res) => {
 export const sendTestEmail = asyncHandler(async (req, res) => {
   await testMail(req.body?.to || req.user.email);
   res.json({ ok: true });
+});
+
+/* Ads tracking tab: checks the Pixel id + access token by sending one test event to Meta. */
+export const sendMetaTestEvent = asyncHandler(async (_req, res) => {
+  try { res.json({ ok: true, ...(await sendTestEvent()) }); } catch (error) { throw new ApiError(400, error.message); }
 });
 
 /* Settings the website itself may read (no secrets). */

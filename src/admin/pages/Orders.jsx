@@ -4,11 +4,42 @@ import DataTable from '../components/DataTable';
 import Icon from '../components/Icon';
 import { Badge, Card, Input, Modal, PageHeader, Select, useUi } from '../components/ui';
 import { useResource } from '../lib/useResource';
-import { rupees, dateTime } from '../lib/format';
+import { rupees, dateTime, sourceName, isPaidAd } from '../lib/format';
 
 const STATUSES = ['pending', 'paid', 'processing', 'delivered', 'cancelled', 'refunded', 'failed'];
 
 const customerName = (o) => [o.billingAddress?.firstName, o.billingAddress?.lastName].filter(Boolean).join(' ');
+
+/* Order list cell: "Instagram · Ad name" (from the ad link's URL parameters), or "—" when the customer came directly. */
+function AdSource({ a }) {
+  if (!a?.source && !a?.campaign) return <span className="faint">—</span>;
+  return (
+    <span title={[a.campaign, a.term, a.content].filter(Boolean).join(' › ')}>
+      {isPaidAd(a) ? <span className="ad-tag">Ad</span> : null} {sourceName(a.source) || '—'}
+      {(a.content || a.campaign) && <div className="faint">{a.content || a.campaign}</div>}
+    </span>
+  );
+}
+
+/* Order page card: which ad / website the customer came from, and whether Meta was told about the sale. */
+function OrderSource({ o }) {
+  const a = o.attribution || {};
+  const rows = [
+    ['Source', [sourceName(a.source), a.medium].filter(Boolean).join(' · ')],
+    ['Campaign', a.campaign], ['Ad set', a.term], ['Ad', a.content],
+    ['Ad id', a.adId], ['Ad set id', a.adsetId], ['Campaign id', a.campaignId],
+    ['Came from website', a.referrer], ['First page', a.landingPage], ['Clicked', a.clickedAt && dateTime(a.clickedAt)],
+    ['Click id', a.fbclid ? 'Facebook click (fbclid)' : a.gclid ? 'Google click (gclid)' : ''],
+  ].filter(([, v]) => v);
+  const meta = o.metaCapi?.sentAt ? `Sent ${dateTime(o.metaCapi.sentAt)}` : o.metaCapi?.error ? `Failed: ${o.metaCapi.error}` : '';
+  return (
+    <Card title="Where this order came from">
+      {rows.length ? <OrderDetails details={rows.map(([label, value]) => ({ label, value }))} />
+        : <p className="muted" style={{ margin: 0 }}>No ad or website recorded: the customer typed the address, came from a link without tags, or ordered before ad tracking was added.</p>}
+      {meta && <p className="faint" style={{ marginBottom: 0 }}>Meta Conversions API: {meta}</p>}
+    </Card>
+  );
+}
 
 /* The answers the customer gave in the product page form (who the song is for, name, occasion, story…). */
 export function OrderDetails({ details }) {
@@ -29,7 +60,7 @@ export function OrdersList() {
       <DataTable
         endpoint="/orders"
         itemName="order"
-        searchPlaceholder="Order number, email, phone, payment id…"
+        searchPlaceholder="Order number, email, phone, payment id, ad or campaign name…"
         filters={[
           { key: 'status', label: 'Status', options: STATUSES.map((s) => [s, s[0].toUpperCase() + s.slice(1)]) },
           { key: 'source', label: 'Source', options: [['song-form', 'Song form'], ['checkout', 'Checkout']] },
@@ -46,6 +77,7 @@ export function OrdersList() {
           { key: 'status', label: 'Status', sortable: true, render: (o) => <Badge status={o.status} /> },
           { key: 'createdAt', label: 'Date', sortable: true, render: (o) => dateTime(o.createdAt) },
           { key: 'source', label: 'Source', render: (o) => (o.source === 'song-form' ? <span className="ad-tag">Song form</span> : <span className="faint">Checkout</span>) },
+          { key: 'attribution', label: 'Ad / came from', render: (o) => <AdSource a={o.attribution} /> },
         ]}
       />
       {viewing && (
@@ -109,6 +141,7 @@ export function OrderDetail() {
               <Input label="Internal note" multiline value={o.notes} onChange={(notes) => set({ notes })} hint="Only visible to admins." />
             </div>
           </Card>
+          <OrderSource o={o} />
           <Card title="Customer">
             <p style={{ margin: 0 }}><b>{[a.firstName, a.lastName].filter(Boolean).join(' ') || '—'}</b><br />
               <a href={`mailto:${o.email}`}>{o.email}</a>{o.phone && <><br />{o.phone}</>}</p>
