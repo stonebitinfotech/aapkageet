@@ -92,7 +92,7 @@ export default function Settings() {
             <Toggle label="Secure connection (SSL, port 465)" checked={g('email').secure} onChange={set('email', 'secure')} />
             <div className="ad-row">{field('email', 'user', 'Username')}{field('email', 'password', 'Password', { type: 'password', autoComplete: 'off', hint: 'Stored encrypted.' })}</div>
             <div className="ad-row">{field('email', 'fromName', 'From name')}{field('email', 'fromEmail', 'From email', { type: 'email' })}</div>
-            {field('email', 'adminNotifyEmail', 'Send new order & enquiry alerts to', { type: 'email' })}
+            {field('email', 'adminNotifyEmail', 'Send new order & enquiry alerts to', { placeholder: '1twistshop@gmail.com, staff@example.com', hint: 'Every new paid order and enquiry is emailed here. Several addresses? Separate them with commas.' })}
             <div style={{ display: 'flex', gap: 8, alignItems: 'flex-end', flexWrap: 'wrap' }}>
               <div style={{ flex: 1, minWidth: 220 }}><Input label="Send a test email to" type="email" value={testTo} onChange={setTestTo} hint="Save first, then test. Sends your latest order's notification." /></div>
               <button type="button" className="btn btn-ghost" onClick={testEmail} style={{ marginBottom: 22 }}>Send test</button>

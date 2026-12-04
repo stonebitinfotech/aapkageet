@@ -40,7 +40,8 @@ function brandFrom({ general = {}, branding = {} }) {
   return {
     siteName: general.siteName || 'aapkageet.in',
     siteUrl: env.siteUrl,
-    logo: logo && !/\.svg($|\?)/i.test(logo) ? absUrl(logo) : '', // Gmail and Outlook don't show SVG images
+    // header is white, so the normal (dark text) logo; Gmail and Outlook don't show SVG, so then the site's PNG logo
+    logo: absUrl(logo && !/\.svg($|\?)/i.test(logo) ? logo : '/assets/images/aapkageet_logo-w600.png'),
     supportEmail: general.supportEmail,
     supportPhone: general.supportPhone,
     whatsapp: general.whatsapp,
@@ -64,12 +65,18 @@ const facts = (rows) => `
     </tr>`).join('')}
   </table>`;
 
+/* how the finished song reaches the customer */
+const deliveryNote = (o) => `
+  <div style="margin-top:24px;padding:16px 18px;background:${C.blush};border-left:4px solid ${C.accent};border-radius:10px;${FONT};font-size:15px;line-height:1.55;color:${C.ink}">
+    🎵 We will keep you updated on <b>WhatsApp</b>${o.phone ? ` (<b>${escape(o.phone)}</b>)` : ''} or <b>email</b> (<b>${escape(o.email)}</b>) and send you the song there as soon as it's ready.
+  </div>`;
+
 const notice = (html) => `<div style="margin:0 0 20px;padding:12px 16px;background:#fff4d6;border:1px solid #f3dc94;border-radius:10px;${FONT};font-size:13px;color:#6a5200">${html}</div>`;
 
 export function layout(brand, { preheader = '', body }) {
   const logo = brand.logo
-    ? `<img src="${escape(brand.logo)}" alt="${escape(brand.siteName)}" height="36" style="display:block;height:36px;width:auto;border:0">`
-    : `<span style="${FONT};font-size:20px;font-weight:800;color:#fff;letter-spacing:-.01em">${escape(brand.siteName)}</span>`;
+    ? `<img src="${escape(brand.logo)}" alt="${escape(brand.siteName)}" height="64" style="display:block;margin:0 auto;height:64px;width:auto;max-width:260px;border:0">`
+    : `<span style="${FONT};font-size:24px;font-weight:800;color:${C.deep};letter-spacing:-.01em">${escape(brand.siteName)}</span>`;
   const contact = [
     brand.supportEmail && `<a href="mailto:${escape(brand.supportEmail)}" style="color:${C.muted}">${escape(brand.supportEmail)}</a>`,
     brand.supportPhone && escape(brand.supportPhone),
@@ -79,10 +86,11 @@ export function layout(brand, { preheader = '', body }) {
   <div style="display:none;max-height:0;overflow:hidden;opacity:0">${escape(preheader)}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.bg}"><tr><td align="center" style="padding:24px 12px">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid ${C.line}">
-      <tr><td style="background:${C.deep};padding:20px 28px">
+      <tr><td align="center" style="background:#fff;padding:22px 28px 18px">
         <a href="${escape(brand.siteUrl)}" style="text-decoration:none">${logo}</a>
       </td></tr>
-      <tr><td style="height:4px;background:${C.gold};line-height:4px;font-size:0">&nbsp;</td></tr>
+      <tr><td style="height:4px;background:${C.deep};line-height:4px;font-size:0">&nbsp;</td></tr>
+      <tr><td style="height:3px;background:${C.gold};line-height:3px;font-size:0">&nbsp;</td></tr>
       <tr><td style="padding:28px;${FONT};font-size:15px;line-height:1.55;color:${C.ink}">${body}</td></tr>
       <tr><td style="padding:18px 28px;background:${C.blush};${FONT};font-size:12px;line-height:1.6;color:${C.muted};text-align:center">
         <a href="${escape(brand.siteUrl)}" style="color:${C.accent};font-weight:700;text-decoration:none">${escape(brand.siteName)}</a>${contact ? `<br>${contact}` : ''}
@@ -200,8 +208,8 @@ export const mailTemplates = {
       ])}
       ${heading('Your order')}${itemsTable(o)}
       ${detailsBlock(o, 'Your song details')}
-      ${heading('What happens next')}
-      <p style="margin:0">We'll write and record your song using the details above and send it to <b>${escape(o.email)}</b>${o.phone ? ` / WhatsApp <b>${escape(o.phone)}</b>` : ''}. If you want to change anything, just reply to this email with your order number.</p>`,
+      ${deliveryNote(o)}
+      <p style="margin:16px 0 0;color:${C.muted};font-size:14px">Want to change something? Just reply to this email with your order number.</p>`,
   }),
 
   orderPaidAdmin: (o) => {
@@ -239,7 +247,7 @@ export const mailTemplates = {
         ${heading('Order')}${itemsTable(o)}
         ${detailsBlock(o, 'Song details')}
         ${o.notes ? `${heading('Notes')}<div style="padding:12px 16px;background:${C.bg};border-radius:10px;font-size:14px">${text(o.notes)}</div>` : ''}
-        <div style="margin-top:28px;text-align:center">${button(`${env.siteUrl}/admin/orders/${o._id}`, 'Open order in admin')}</div>`,
+        ${deliveryNote(o)}`,
     };
   },
 };
