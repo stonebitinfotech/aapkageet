@@ -37,7 +37,10 @@ export default function Settings() {
     try { const r = await api('/settings/test-meta', { method: 'POST' }); toast(`Test event sent to Pixel ${r.pixel}: check Events Manager → Test events`); } catch (e) { toast(e.message, 'error'); }
   }
   async function testEmail() {
-    try { await api('/settings/test-email', { method: 'POST', body: { to: testTo } }); toast('Test email sent'); } catch (e) { toast(e.message, 'error'); }
+    try {
+      const r = await api('/settings/test-email', { method: 'POST', body: { to: testTo } });
+      toast(r.orderNumber ? `Test sent: notification for order ${r.orderNumber}` : 'Test email sent (no orders yet)');
+    } catch (e) { toast(e.message, 'error'); }
   }
 
   return (
@@ -91,7 +94,7 @@ export default function Settings() {
             <div className="ad-row">{field('email', 'fromName', 'From name')}{field('email', 'fromEmail', 'From email', { type: 'email' })}</div>
             {field('email', 'adminNotifyEmail', 'Send new order & enquiry alerts to', { type: 'email' })}
             <div style={{ display: 'flex', gap: 8, alignItems: 'flex-end', flexWrap: 'wrap' }}>
-              <div style={{ flex: 1, minWidth: 220 }}><Input label="Send a test email to" type="email" value={testTo} onChange={setTestTo} hint="Save first, then test." /></div>
+              <div style={{ flex: 1, minWidth: 220 }}><Input label="Send a test email to" type="email" value={testTo} onChange={setTestTo} hint="Save first, then test. Sends your latest order's notification." /></div>
               <button type="button" className="btn btn-ghost" onClick={testEmail} style={{ marginBottom: 22 }}>Send test</button>
             </div>
           </div></Card>

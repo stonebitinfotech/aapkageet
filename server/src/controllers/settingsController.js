@@ -42,8 +42,7 @@ export const updateSettings = asyncHandler(async (req, res) => {
 });
 
 export const sendTestEmail = asyncHandler(async (req, res) => {
-  await testMail(req.body?.to || req.user.email);
-  res.json({ ok: true });
+  res.json({ ok: true, ...(await testMail(req.body?.to || req.user.email)) });
 });
 
 /* Ads tracking tab: checks the Pixel id + access token by sending one test event to Meta. */

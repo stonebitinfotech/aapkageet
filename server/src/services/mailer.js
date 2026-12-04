@@ -2,6 +2,7 @@ import nodemailer from 'nodemailer';
 import { getSettings } from '../models/Setting.js';
 import { decrypt } from '../utils/secrets.js';
 import { ApiError } from '../utils/http.js';
+import { Order } from '../models/Order.js';
 
 /* SMTP details come from Admin → Settings → Email (password stored encrypted). */
 async function transport() {
@@ -35,14 +36,27 @@ export async function sendMail({ to, subject, html, replyTo, toAdmin = false }) 
   }
 }
 
+/* Admin → Settings → Email → "Send test": sends the newest order's "new order" alert (paid ones first),
+   so you see exactly what a real notification looks like. No orders yet → a plain test message. */
 export async function testMail(to) {
   const t = await transport();
   if (!t) throw new ApiError(400, 'Fill in the SMTP settings (host and username) and save first');
+  const order = await Order.findOne({ status: { $in: ['paid', 'processing', 'delivered'] } }).sort({ createdAt: -1 })
+    || await Order.findOne().sort({ createdAt: -1 });
+  let mail = { subject: 'Test email from your admin panel', html: '<p>Email settings work ✔</p><p>(No orders yet, so there is no order alert to preview.)</p>' };
+  if (order) {
+    const alert = mailTemplates.orderPaidAdmin(order);
+    mail = {
+      subject: `[TEST] ${alert.subject}`,
+      html: `<p style="background:#fff4d6;padding:8px 12px;border-radius:6px">Test email: this is your latest order's notification (${escape(order.status)}), re-sent from Settings. Email settings work ✔</p>${alert.html}`,
+    };
+  }
   try {
-    await t.transporter.sendMail({ from: t.from, to, subject: 'Test email from your admin panel', html: '<p>Email settings work ✔</p>' });
+    await t.transporter.sendMail({ from: t.from, to, ...mail });
   } catch (error) {
     throw new ApiError(400, `Email could not be sent: ${error.message}`);
   }
+  return { orderNumber: order?.number || null };
 }
 
 /* answers from the product page form, as a small table */
