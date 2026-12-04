@@ -12,6 +12,7 @@ import { env } from '../config/env.js';
 import { resolvePath, siteData, customCode } from '../services/site.js';
 import { sourceFromRequest } from '../services/attribution.js';
 import { sendPurchase } from '../services/metaCapi.js';
+import { sessionOf, markSession } from '../services/visits.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clean = (v, max = 5000) => String(v ?? '').trim().slice(0, max);
@@ -94,8 +95,11 @@ export const createOrder = asyncHandler(async (req, res) => {
     details: cleanDetails(req.body.details),
     source: req.body.source === 'song-form' ? 'song-form' : 'checkout',
     ...sourceFromRequest(req), // which ad the customer came from + browser ids for Meta's Conversions API
+    sessionId: sessionOf(req),
     ...(env.testPayments && { payment: { provider: 'test' }, notes: 'TEST ORDER: made with the fake test payment, no money was received.' }),
   });
+
+  markSession(order.sessionId, 'startedPayment');
 
   if (env.testPayments) {
     // the site shows its own fake payment window and then calls /checkout/test-pay
@@ -123,6 +127,7 @@ async function markPaid(order, payment) {
   const { general } = await getSettings();
   sendMail({ to: order.email, ...mailTemplates.orderPaidCustomer(order, general.siteName) });
   sendMail({ toAdmin: true, ...mailTemplates.orderPaidAdmin(order) });
+  markSession(order.sessionId, 'converted');
   sendPurchase(order); // Meta Conversions API, in the background (never delays or breaks the payment)
   return order;
 }

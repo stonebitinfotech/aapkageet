@@ -38,6 +38,7 @@ const orderSchema = new mongoose.Schema(
     // for Meta's Conversions API (services/metaCapi.js): browser ids at order time; not shown in the admin
     tracking: { fbp: String, fbc: String, ip: String, userAgent: String },
     metaCapi: { sentAt: Date, error: String },
+    sessionId: String, // website session (models/Visit.js) the order was made in: dashboard funnel
   },
   { timestamps: true },
 );

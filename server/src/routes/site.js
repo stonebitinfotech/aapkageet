@@ -6,6 +6,7 @@ import { asyncHandler } from '../utils/http.js';
 import { resolvePath, siteData, injectHtml, sitemap, customCode, injectCustomCode } from '../services/site.js';
 import { getSettings } from '../models/Setting.js';
 import { rememberSource } from '../services/attribution.js';
+import { injectTracker } from '../services/visits.js';
 
 /*
  * Production: serves the website's pages with their database content
@@ -56,8 +57,8 @@ router.get(/.*/, asyncHandler(async (req, res, next) => {
   res.status(resolved.status || 200).set('Cache-Control', 'no-cache').type('html');
   if (resolved.pageId === 'admin') return res.send(html); // custom code never runs in the admin panel
   const code = await customCode();
-  if (resolved.plain) return res.send(injectCustomCode(html, code));
-  res.send(injectCustomCode(injectHtml(html, await siteData(resolved)), code));
+  if (resolved.plain) return res.send(injectTracker(injectCustomCode(html, code)));
+  res.send(injectTracker(injectCustomCode(injectHtml(html, await siteData(resolved)), code)));
 }));
 
 export default router;

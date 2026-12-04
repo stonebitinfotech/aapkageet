@@ -7,7 +7,7 @@ import * as auth from '../controllers/authController.js';
 import * as r from '../controllers/resources.js';
 import * as settings from '../controllers/settingsController.js';
 import * as pages from '../controllers/pagesController.js';
-import { dashboard } from '../controllers/dashboardController.js';
+import { dashboard, live } from '../controllers/dashboardController.js';
 import { uploadMedia } from '../controllers/mediaController.js';
 
 const router = Router();
@@ -22,6 +22,7 @@ router.put('/auth/password', auth.changePassword);
 
 /* dashboard */
 router.get('/dashboard', dashboard);
+router.get('/dashboard/live', live);
 
 /* content (admins and editors) */
 mountCrud(router, '/products', r.products);
